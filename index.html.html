@@ -1,0 +1,3713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Al Haji Catering & Pakwan Center — Royal Taste & Event Catering</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & RESET (MOBILE-FIRST, SELF-CONTAINED)
+       ========================================================================= */
+    :root {
+      --obsidian: #0B0B0D;
+      --charcoal: #141418;
+      --slate-dark: #1E1E24;
+      --gold-light: #F9E596;
+      --gold: #D4AF37;
+      --gold-dark: #9E7818;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --white: #FFFFFF;
+      --off-white: #F7F7F8;
+      --border-light: #E5E5EA;
+      --border-dark: rgba(255, 255, 255, 0.11);
+      --text-muted-dark: #A1A1AA;
+      --text-muted-light: #52525B;
+      --emerald: #059669;
+      --emerald-hover: #047857;
+      --danger: #DC2626;
+      --font-display: 'Georgia', 'Times New Roman', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --radius-xl: 22px;
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.10);
+      --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      max-width: 100%;
+      overflow-x: clip;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--obsidian);
+      color: var(--white);
+      line-height: 1.5;
+      max-width: 100%;
+      overflow-x: clip;
+      padding-bottom: 82px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+    }
+
+    img, svg, video, iframe {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      touch-action: manipulation;
+    }
+
+    @media (max-width: 640px) {
+      input, select, textarea {
+        font-size: 16px !important;
+      }
+    }
+
+    .hidden { display: none !important; }
+
+    /* Anchor scroll offset for sticky header + quick-nav */
+    section[id], footer[id] {
+      scroll-margin-top: 118px;
+    }
+
+    @media (min-width: 1024px) {
+      section[id], footer[id] {
+        scroll-margin-top: 84px;
+      }
+    }
+
+    /* =========================================================================
+       2. LAYOUT, TYPOGRAPHY & BUTTON SYSTEM
+       ========================================================================= */
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      min-width: 0;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 0 24px; }
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #F9E596 0%, #D4AF37 55%, #B38B22 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: var(--gold);
+    }
+
+    .luxury-pattern {
+      background-color: var(--obsidian);
+      background-image: radial-gradient(rgba(212, 175, 55, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+      letter-spacing: 0.015em;
+    }
+
+    .section-dark {
+      background-color: var(--obsidian);
+      color: var(--white);
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .section-charcoal {
+      background-color: var(--charcoal);
+      color: var(--white);
+      padding: 40px 0;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .section-white {
+      background-color: var(--off-white);
+      color: var(--obsidian);
+      padding: 40px 0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    @media (min-width: 768px) {
+      .section-dark, .section-charcoal, .section-white {
+        padding: 68px 0;
+      }
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .section-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        margin-bottom: 36px;
+      }
+    }
+
+    .eyebrow-gold {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .eyebrow-dark {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--gold-dark);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.22;
+    }
+
+    @media (min-width: 640px) {
+      .section-title { font-size: 34px; }
+    }
+
+    .section-sub-dark {
+      font-size: 13.5px;
+      color: var(--text-muted-dark);
+      margin-top: 6px;
+      max-width: 620px;
+      line-height: 1.55;
+    }
+
+    .section-sub-light {
+      font-size: 13.5px;
+      color: var(--text-muted-light);
+      margin-top: 6px;
+      max-width: 620px;
+      line-height: 1.55;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      min-height: 42px;
+      transition: transform 0.14s ease, background-color 0.2s ease, border-color 0.2s ease;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #E8CA68 0%, #D4AF37 55%, #B38B22 100%);
+      color: var(--obsidian);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.25);
+    }
+
+    .btn-obsidian {
+      background-color: var(--obsidian);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+    }
+    .btn-obsidian:hover { background-color: #1c1c22; }
+
+    .btn-white {
+      background-color: var(--white);
+      color: var(--obsidian);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-white:hover { background-color: var(--gold); }
+
+    .btn-outline-gold {
+      background-color: rgba(255, 255, 255, 0.05);
+      color: var(--white);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+    }
+    .btn-outline-gold:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-outline-dark {
+      background-color: var(--white);
+      color: var(--obsidian);
+      border: 1px solid #D4D4D8;
+    }
+    .btn-outline-dark:hover { background-color: #F4F4F5; }
+
+    .btn-emerald {
+      background-color: var(--emerald);
+      color: var(--white);
+      box-shadow: 0 6px 18px rgba(5, 150, 105, 0.28);
+    }
+    .btn-emerald:hover { background-color: var(--emerald-hover); }
+
+    .btn-danger-soft {
+      background-color: #FEF2F2;
+      color: var(--danger);
+      border: 1px solid #FECACA;
+    }
+
+    .btn-sm {
+      padding: 7px 12px;
+      font-size: 12px;
+      min-height: 36px;
+      border-radius: 9px;
+    }
+
+    /* =========================================================================
+       3. OWNER BAR, STICKY HEADER & MOBILE QUICK-NAV BAR
+       ========================================================================= */
+    .owner-bar {
+      position: relative;
+      z-index: 65;
+      width: 100%;
+      background: linear-gradient(135deg, #E8CA68 0%, #D4AF37 50%, #B38B22 100%);
+      color: var(--obsidian);
+      padding: 10px 0;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    .owner-bar-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    @media (min-width: 768px) {
+      .owner-bar-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .owner-bar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      width: 100%;
+      background-color: rgba(11, 11, 13, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .header-inner { height: 72px; }
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex-shrink: 1;
+    }
+
+    .brand-logo-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background-color: #050505;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 640px) {
+      .brand-logo-box { width: 48px; height: 48px; }
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      line-height: 1.1;
+    }
+
+    @media (min-width: 640px) {
+      .brand-title { font-size: 20px; }
+    }
+
+    .brand-subtitle {
+      display: block;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #D4D4D8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 640px) {
+      .brand-subtitle { font-size: 10.5px; letter-spacing: 0.18em; }
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #D4D4D8;
+    }
+
+    .desktop-nav a:hover { color: var(--gold); }
+
+    @media (min-width: 1024px) {
+      .desktop-nav { display: flex; }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .badge-pill {
+      background-color: var(--obsidian);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .hide-xs { display: none; }
+    @media (min-width: 440px) {
+      .hide-xs { display: inline; }
+    }
+
+    .mobile-menu-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    @media (min-width: 1024px) {
+      .mobile-menu-btn { display: none; }
+    }
+
+    /* Mobile Quick-Jump Strip inside Header */
+    .mobile-quick-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 16px 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      scrollbar-width: none;
+    }
+    .mobile-quick-nav::-webkit-scrollbar { display: none; }
+
+    @media (min-width: 1024px) {
+      .mobile-quick-nav { display: none; }
+    }
+
+    .quick-pill {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background-color: rgba(255, 255, 255, 0.07);
+      color: #E4E4E7;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .quick-pill.gold-pill {
+      background-color: rgba(212, 175, 55, 0.16);
+      color: var(--gold);
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+
+    .mobile-drawer-nav {
+      background-color: var(--charcoal);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-drawer-nav a, .mobile-drawer-nav button {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #E4E4E7;
+    }
+
+    .mobile-drawer-nav a:hover, .mobile-drawer-nav button:hover {
+      background-color: rgba(255, 255, 255, 0.06);
+      color: var(--gold);
+    }
+
+    /* =========================================================================
+       4. HERO SECTION (COMPACT & CLEAR ON MOBILE, GRAND ON DESKTOP)
+       ========================================================================= */
+    .hero-section {
+      padding: 24px 0 32px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    @media (min-width: 1024px) {
+      .hero-section { padding: 64px 0; }
+    }
+
+    .hero-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 7fr 5fr;
+        gap: 48px;
+        align-items: center;
+      }
+    }
+
+    .hero-copy {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hero-top-mobile-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .hero-mobile-crest {
+      width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background-color: #050505;
+      border: 1.5px solid rgba(212, 175, 55, 0.5);
+      padding: 4px;
+      flex-shrink: 0;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-mobile-crest { display: none; }
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background-color: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.18;
+      color: var(--white);
+    }
+
+    @media (min-width: 640px) {
+      .hero-title { font-size: 38px; }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-title { font-size: 50px; }
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: #D4D4D8;
+      max-width: 580px;
+      line-height: 1.6;
+    }
+
+    @media (min-width: 640px) {
+      .hero-desc { font-size: 15.5px; }
+    }
+
+    .hero-cta-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      width: 100%;
+      padding-top: 4px;
+    }
+
+    .hero-cta-group .btn-full-xs {
+      grid-column: span 2;
+    }
+
+    @media (min-width: 640px) {
+      .hero-cta-group {
+        display: flex;
+        flex-wrap: wrap;
+      }
+      .hero-cta-group .btn { width: auto; padding: 12px 20px; }
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      width: 100%;
+      max-width: 540px;
+    }
+
+    .hero-stat-box {
+      background-color: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 10px 8px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .hero-stat-val {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    @media (min-width: 640px) {
+      .hero-stat-val { font-size: 20px; }
+    }
+
+    .hero-stat-lbl {
+      font-size: 10.5px;
+      color: var(--text-muted-dark);
+      margin-top: 2px;
+    }
+
+    .hero-emblem-wrap {
+      display: none;
+    }
+
+    @media (min-width: 1024px) {
+      .hero-emblem-wrap {
+        display: flex;
+        justify-content: center;
+      }
+    }
+
+    .hero-emblem-card {
+      width: 100%;
+      max-width: 380px;
+      aspect-ratio: 1 / 1;
+      border-radius: 26px;
+      background-color: #050505;
+      border: 2px solid rgba(212, 175, 55, 0.45);
+      padding: 24px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* =========================================================================
+       5. CARDS SYSTEM (DEALS, PACKAGES, MENU, GALLERY)
+       ========================================================================= */
+    .cards-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .cards-grid-3 {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .cards-grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+      }
+    }
+
+    /* Light Card (Deals & Desktop Menu) */
+    .light-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .light-card:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background-color: #141418;
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-badge-top-left {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background-color: rgba(11, 11, 13, 0.88);
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .card-badge-top-right {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: rgba(255, 255, 255, 0.94);
+      color: var(--obsidian);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-body {
+      padding: 14px 16px;
+    }
+
+    .card-footer {
+      padding: 12px 16px;
+      border-top: 1px solid #F0F0F4;
+      background-color: #FAFAFB;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Compact Mobile Menu Card (Horizontal App-Style on Mobile, Vertical Card on Desktop) */
+    .menu-card {
+      background-color: var(--white);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .menu-card-media {
+      width: 108px;
+      min-height: 118px;
+      flex-shrink: 0;
+      background-color: #141418;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .menu-card-content {
+      flex: 1;
+      min-width: 0;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .menu-card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 6px;
+      border-top: 1px solid #F2F2F5;
+    }
+
+    @media (min-width: 640px) {
+      .menu-card {
+        flex-direction: column;
+        border-radius: var(--radius-lg);
+      }
+      .menu-card-media {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+      }
+      .menu-card-content {
+        padding: 16px;
+      }
+      .menu-card-bottom {
+        padding-top: 10px;
+      }
+    }
+
+    /* Shadi Package Cards (Dark & VIP Royal) */
+    .pkg-card-dark {
+      background-color: var(--charcoal);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .pkg-card-royal {
+      background-color: var(--white);
+      color: var(--obsidian);
+      border: 2px solid var(--gold);
+      border-radius: var(--radius-xl);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 16px 38px rgba(212, 175, 55, 0.18);
+    }
+
+    /* Filter Toolbar & Category Tabs */
+    .filter-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .filter-toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .tabs-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .tabs-strip::-webkit-scrollbar { display: none; }
+
+    .search-input-wrap {
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .search-input-wrap { width: 290px; }
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1px solid #D4D4D8;
+      background-color: var(--white);
+      color: var(--obsidian);
+      font-size: 14px;
+      min-height: 42px;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--gold-dark);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+    }
+
+    .course-heading-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid var(--obsidian);
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+    }
+
+    /* Gallery Cards */
+    .gallery-card {
+      background-color: var(--charcoal);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* =========================================================================
+       6. CUSTOM DEAL CALCULATOR ("APNI DEAL KHUD BANAYEIN")
+       ========================================================================= */
+    .calc-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 1024px) {
+      .calc-grid {
+        display: grid;
+        grid-template-columns: 7fr 5fr;
+        gap: 28px;
+        align-items: start;
+      }
+    }
+
+    .calc-panel-left {
+      background-color: var(--obsidian);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-xl);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .calc-panel-left { padding: 24px; }
+    }
+
+    .guest-box {
+      background-color: var(--charcoal);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .guest-box-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .guest-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .guest-number-input {
+      width: 96px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background-color: var(--obsidian);
+      border: 1.5px solid var(--gold);
+      color: var(--white);
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .preset-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-top: 12px;
+      margin-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .preset-btn {
+      padding: 6px 11px;
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.08);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 34px;
+    }
+
+    .preset-btn.active, .preset-btn:hover {
+      background-color: var(--gold);
+      color: var(--obsidian);
+    }
+
+    /* No inner scroll-trap on mobile! Smooth natural scroll */
+    .calc-dish-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 1024px) {
+      .calc-dish-list {
+        max-height: 430px;
+        overflow-y: auto;
+        padding-right: 6px;
+      }
+    }
+
+    .calc-dish-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background-color: var(--charcoal);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .calc-dish-row:hover { border-color: rgba(212, 175, 55, 0.45); }
+    .calc-dish-row.selected {
+      border-color: var(--gold);
+      background-color: rgba(212, 175, 55, 0.08);
+    }
+
+    .calc-addon-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .calc-addon-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .calc-summary-card {
+      background-color: var(--white);
+      color: var(--obsidian);
+      border-radius: var(--radius-xl);
+      border: 2px solid var(--gold);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    @media (min-width: 1024px) {
+      .calc-summary-card {
+        position: sticky;
+        top: 90px;
+      }
+    }
+
+    .calc-summary-head {
+      background-color: var(--obsidian);
+      color: var(--white);
+      padding: 16px 18px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .calc-summary-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* =========================================================================
+       7. FOOTER & FLOATING MOBILE BOTTOM BAR
+       ========================================================================= */
+    .site-footer {
+      background-color: #050507;
+      color: #D4D4D8;
+      padding: 40px 0 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    @media (min-width: 640px) {
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .footer-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .floating-wa-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background-color: rgba(11, 11, 13, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (min-width: 768px) {
+      .floating-wa-bar {
+        left: auto;
+        right: 22px;
+        bottom: 22px;
+        border-radius: 999px;
+        border: 1px solid rgba(212, 175, 55, 0.5);
+        padding: 8px 10px 8px 18px;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      }
+    }
+
+    /* =========================================================================
+       8. SLIDE-OVER ROYAL BILL DRAWER & MODALS
+       ========================================================================= */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background-color: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(4px);
+    }
+
+    .bill-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 80;
+      height: 100%;
+      width: 100%;
+      max-width: 480px;
+      background-color: #F4F4F5;
+      color: var(--obsidian);
+      box-shadow: -10px 0 35px rgba(0, 0, 0, 0.6);
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.26s ease;
+    }
+
+    .bill-drawer.open { transform: translateX(0); }
+
+    .bill-drawer-head {
+      background-color: var(--obsidian);
+      color: var(--white);
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .bill-drawer-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .invoice-paper {
+      background-color: var(--white);
+      border: 2px solid var(--obsidian);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .invoice-crest {
+      background-color: var(--obsidian);
+      color: var(--white);
+      padding: 14px 16px;
+      border-bottom: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .invoice-table-head {
+      display: grid;
+      grid-template-columns: 5fr 4fr 3fr;
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #666;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #D4D4D8;
+    }
+
+    .invoice-item-row {
+      display: grid;
+      grid-template-columns: 5fr 4fr 3fr;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 0;
+      border-bottom: 1px solid #EEEEEE;
+      font-size: 12px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background-color: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      overflow-y: auto;
+    }
+
+    .modal-box {
+      background-color: var(--white);
+      color: var(--obsidian);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 520px;
+      padding: 20px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+      max-height: 90vh;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #E5E5EA;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 540px) {
+      .form-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #52525B;
+      margin-bottom: 4px;
+    }
+
+    .toast-banner {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 100;
+      background-color: var(--obsidian);
+      color: var(--white);
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 92vw;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Owner Active Banner -->
+  <div id="ownerTopBar" class="owner-bar hidden">
+    <div class="container owner-bar-inner">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span style="width:10px;height:10px;border-radius:50%;background:#0B0B0D;display:inline-block;"></span>
+        <span>OWNER EDIT MODE ACTIVE — Add, edit, or delete Menus, Packages, Deals & Logo.</span>
+      </div>
+      <div class="owner-bar-actions">
+        <button onclick="openOwnerDashboard('menu')" class="btn btn-sm" style="background:#0B0B0D;color:#fff;">+ Manage Content</button>
+        <button onclick="openOwnerDashboard('settings')" class="btn btn-sm" style="background:#fff;color:#0B0B0D;">WhatsApp & Logo</button>
+        <button onclick="logoutOwner()" class="btn btn-sm" style="border:1px solid rgba(11,11,13,0.4);color:#0B0B0D;">Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link">
+        <div id="headerLogoContainer" class="brand-logo-box"></div>
+        <div style="min-width:0;">
+          <span class="brand-title gold-gradient-text" style="display:block;">AL HAJI</span>
+          <span class="brand-subtitle">Catering & Pakwan</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="#deals">Special Deals</a>
+        <a href="#packages">Shadi Packages</a>
+        <a href="#menu">Pakwan Menu</a>
+        <a href="#calculator" style="color:var(--gold);">Deal Calculator</a>
+        <a href="#gallery">Reviews & Media</a>
+      </nav>
+
+      <div class="header-actions">
+        <button onclick="openOrderTrackerModal()" class="btn btn-sm btn-outline-gold" title="Track Order">
+          <span>🔎</span>
+          <span class="hide-xs">Track</span>
+        </button>
+
+        <button onclick="toggleCartDrawer(true)" class="btn btn-sm btn-white">
+          <span>🧾</span>
+          <span class="hide-xs">Bill</span>
+          <span id="cartCountBadge" class="badge-pill">0</span>
+        </button>
+
+        <button onclick="toggleMobileMenu()" aria-label="Menu" class="mobile-menu-btn">
+          <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Quick-Jump Pills (Always visible on mobile so user can jump anywhere in 1 tap) -->
+    <div class="mobile-quick-nav">
+      <a href="#deals" class="quick-pill">🔥 Deals</a>
+      <a href="#packages" class="quick-pill">💍 Shadi Packages</a>
+      <a href="#menu" class="quick-pill">🍛 Daig Menu</a>
+      <a href="#calculator" class="quick-pill gold-pill">✦ Deal Calculator</a>
+      <a href="#gallery" class="quick-pill">⭐ Reviews</a>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="mobile-drawer-nav hidden">
+      <a href="#deals" onclick="toggleMobileMenu()">Special Deals & Offers</a>
+      <a href="#packages" onclick="toggleMobileMenu()">Wedding & Event Packages</a>
+      <a href="#menu" onclick="toggleMobileMenu()">Pakwan & Daig Menu</a>
+      <a href="#calculator" onclick="toggleMobileMenu()" style="color:var(--gold);background:rgba(255,255,255,0.05);">✦ Apni Deal Khud Banayein (Calculator)</a>
+      <a href="#gallery" onclick="toggleMobileMenu()">Customer Feedback & Videos</a>
+      <button type="button" onclick="toggleMobileMenu(); openOrderTrackerModal();" style="color:#34D399;">🔎 Track My Order</button>
+      <a href="#contact" onclick="toggleMobileMenu()">Contact & Location</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section luxury-pattern">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-top-mobile-row">
+          <div id="heroMobileLogoContainer" class="hero-mobile-crest"></div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div class="hero-pill">✦ Authentic Shadi Pakwan ✦</div>
+            <p style="font-size:12px;color:#A1A1AA;font-weight:600;">Karachi • Weddings • Daig Orders</p>
+          </div>
+        </div>
+
+        <h1 class="hero-title">
+          Royal Heritage Taste by
+          <span class="gold-gradient-text" style="display:block;margin-top:2px;">Al Haji Catering</span>
+        </h1>
+
+        <p id="heroTagline" class="hero-desc">
+          From traditional aromatic Daig Biryani & Shahi Qorma to grand Wedding & Corporate catering setups — crafted with pure ingredients, timeless recipes, and royal hospitality.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#menu" class="btn btn-gold">🍛 Explore Daig Menu</a>
+          <a href="#calculator" class="btn btn-outline-gold">✦ Custom Calculator</a>
+          <a id="heroWhatsappDirectLink" href="#" target="_blank" rel="noopener noreferrer" onclick="prepareDirectWhatsAppLink(this)" class="btn btn-obsidian btn-full-xs">💬 Direct WhatsApp Inquiry</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat-box">
+            <p class="hero-stat-val">100%</p>
+            <p class="hero-stat-lbl">Fresh & Hygienic</p>
+          </div>
+          <div class="hero-stat-box">
+            <p class="hero-stat-val" style="color:var(--gold);">50–3000+</p>
+            <p class="hero-stat-lbl">Guests Capacity</p>
+          </div>
+          <div class="hero-stat-box">
+            <p class="hero-stat-val">On-Time</p>
+            <p class="hero-stat-lbl">Daig Delivery</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-emblem-wrap">
+        <div class="hero-emblem-card">
+          <div id="heroLogoContainer" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></div>
+          <button onclick="openOwnerDashboard('settings')" class="owner-only hidden btn btn-sm btn-gold" style="margin-top:10px;">
+            Change Logo Image
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Deals Section -->
+  <section id="deals" class="section-white">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow-dark">Step 1 • Value Combos</span>
+          <h2 class="section-title">Special Daig & Event Deals</h2>
+          <p class="section-sub-light">
+            Complete value bundles for family gatherings, Nikkah, Mehndi, Office Lunches, and Niyaz. Tap "+ Add" to include in your WhatsApp bill.
+          </p>
+        </div>
+        <button onclick="openItemModal('deal')" class="owner-only hidden btn btn-sm btn-obsidian">+ Add New Deal</button>
+      </div>
+
+      <div id="dealsGrid" class="cards-grid-3"></div>
+    </div>
+  </section>
+
+  <!-- Shadi & Event Catering Packages Section -->
+  <section id="packages" class="section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow-gold">Step 2 • Grand Celebrations</span>
+          <h2 class="section-title">Shadi & Event Catering Packages</h2>
+          <p class="section-sub-dark">
+            Per-head complete wedding & banquet menus organized course-wise (Starters, Main Course, Desserts & Others).
+          </p>
+        </div>
+        <button onclick="openItemModal('package')" class="owner-only hidden btn btn-sm btn-gold">+ Add New Package</button>
+      </div>
+
+      <div id="packagesGrid" class="cards-grid-3"></div>
+    </div>
+  </section>
+
+  <!-- Pakwan & Daig Menu Section -->
+  <section id="menu" class="section-white">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow-dark">Step 3 • Authentic Recipes</span>
+          <h2 class="section-title">Pakwan & Daig Menu</h2>
+          <p class="section-sub-light">
+            Order by Daig, Per Kg, or Per Piece. Filter by course or search any dish below.
+          </p>
+        </div>
+        <button onclick="openItemModal('menu')" class="owner-only hidden btn btn-sm btn-obsidian">+ Add New Dish</button>
+      </div>
+
+      <div class="filter-toolbar">
+        <div id="categoryTabs" class="tabs-strip"></div>
+        <div class="search-input-wrap">
+          <input type="text" id="menuSearchInput" oninput="renderMenu()" placeholder="Search Biryani, Qorma, Kheer..." class="form-control" />
+        </div>
+      </div>
+
+      <div id="menuGrid" style="display:flex;flex-direction:column;gap:32px;"></div>
+    </div>
+  </section>
+
+  <!-- Custom Deal Calculator ("Apni Deal Khud Banayein") -->
+  <section id="calculator" class="section-charcoal">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow-gold">Smart Event Cost Estimator</span>
+          <h2 class="section-title">Apni Deal Khud Banayein</h2>
+          <p class="section-sub-dark">
+            Guests ki tadad likhein aur apni pasand ki dishes select karein — system khud Daig/Kg aur kul kharcha calculate kar dega.
+          </p>
+        </div>
+        <button onclick="openOwnerDashboard('menu')" class="owner-only hidden btn btn-sm btn-white">Edit Dish Rates</button>
+      </div>
+
+      <div class="calc-grid">
+        <!-- Left Controls -->
+        <div class="calc-panel-left">
+          <div class="guest-box">
+            <div class="guest-box-top">
+              <div>
+                <label for="calcGuestInput" class="eyebrow-gold" style="margin-bottom:2px;">1. Mehmaano Ki Tadad (Guests)</label>
+                <p style="font-size:12px;color:#A1A1AA;">Preset chunein ya exact tadad likhein</p>
+              </div>
+              <div class="guest-input-row">
+                <input type="number" id="calcGuestInput" min="10" max="5000" value="100" oninput="recalculateCustomDeal()" class="guest-number-input" />
+                <span style="font-size:12px;font-weight:700;color:#D4D4D8;">Guests</span>
+              </div>
+            </div>
+
+            <div class="preset-strip" id="guestPresetsStrip">
+              <button type="button" onclick="setCalcGuests(50)" class="preset-btn">50</button>
+              <button type="button" onclick="setCalcGuests(100)" class="preset-btn active">100</button>
+              <button type="button" onclick="setCalcGuests(150)" class="preset-btn">150</button>
+              <button type="button" onclick="setCalcGuests(250)" class="preset-btn">250</button>
+              <button type="button" onclick="setCalcGuests(500)" class="preset-btn">500</button>
+            </div>
+          </div>
+
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+              <span class="eyebrow-gold" style="margin:0;">2. Apni Pasand Ki Dishes Select Karein</span>
+              <button type="button" onclick="resetCalculatorSelections()" style="font-size:12px;color:#A1A1AA;text-decoration:underline;">Clear All</button>
+            </div>
+            <div id="calculatorDishesList" class="calc-dish-list"></div>
+          </div>
+
+          <div style="padding-top:14px;border-top:1px solid rgba(255,255,255,0.1);">
+            <span class="eyebrow-gold" style="margin-bottom:10px;">3. Event Setup & Extras (Optional)</span>
+            <div class="calc-addon-grid">
+              <label class="calc-dish-row" id="addonCrockeryLabel">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <input type="checkbox" id="addonCrockery" onchange="recalculateCustomDeal()" style="width:18px;height:18px;accent-color:#D4AF37;" />
+                  <div>
+                    <span style="font-size:13px;font-weight:700;display:block;">VIP Crockery & Warmers</span>
+                    <span style="font-size:11px;color:#A1A1AA;">Rs. 120 / Guest</span>
+                  </div>
+                </div>
+                <span style="font-size:12px;font-weight:800;color:var(--gold);">+Rs. 120</span>
+              </label>
+
+              <label class="calc-dish-row" id="addonDrinksLabel">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <input type="checkbox" id="addonDrinks" onchange="recalculateCustomDeal()" style="width:18px;height:18px;accent-color:#D4AF37;" />
+                  <div>
+                    <span style="font-size:13px;font-weight:700;display:block;">Soft Drinks & Water</span>
+                    <span style="font-size:11px;color:#A1A1AA;">Rs. 110 / Guest</span>
+                  </div>
+                </div>
+                <span style="font-size:12px;font-weight:800;color:var(--gold);">+Rs. 110</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Live Custom Estimate Card -->
+        <div class="calc-summary-card">
+          <div class="calc-summary-head">
+            <div>
+              <span class="eyebrow-gold" style="font-size:10px;margin-bottom:2px;">Live Custom Estimate</span>
+              <h3 class="font-display" style="font-size:20px;font-weight:700;">Aapki Custom Deal</h3>
+            </div>
+            <div style="text-align:right;">
+              <span style="font-size:11px;color:#A1A1AA;display:block;">Guests</span>
+              <span id="calcSummaryGuests" class="font-display" style="font-size:22px;font-weight:800;color:var(--gold);">100</span>
+            </div>
+          </div>
+
+          <div class="calc-summary-body">
+            <div id="calcBreakdownList" style="max-height:240px;overflow-y:auto;"></div>
+
+            <div style="padding-top:14px;border-top:2px dashed #D4D4D8;display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;color:#52525B;">
+                <span>Estimated Per-Head Rate:</span>
+                <strong id="calcPerHeadCost" style="color:var(--obsidian);">Rs. 0 / head</strong>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:16px;font-weight:800;">
+                <span>Total Estimated Bill:</span>
+                <span id="calcGrandTotal" class="font-display" style="font-size:24px;">Rs. 0</span>
+              </div>
+            </div>
+
+            <button type="button" onclick="transferCustomDealToBill()" class="btn btn-obsidian" style="width:100%;padding:14px;font-size:14px;">
+              ✦ Add Custom Deal to My Bill
+            </button>
+            <p style="font-size:11px;text-align:center;color:#71717A;">
+              *10 Kg Daig ≈ 35–40 guests standard Pakwan serving ratio.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Feedback, Photos & Videos Section -->
+  <section id="gallery" class="section-dark">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <span class="eyebrow-gold">Events & Reviews</span>
+          <h2 class="section-title">Customer Feedback & Media</h2>
+          <p class="section-sub-dark">
+            Real moments from weddings, Daig deliveries, and corporate events catered by Al Haji Catering & Pakwan Center.
+          </p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button onclick="openFeedbackModal(false)" class="btn btn-sm btn-white">+ Share Feedback / Photo</button>
+          <button onclick="openFeedbackModal(true)" class="owner-only hidden btn btn-sm btn-gold">+ Upload Photo / Video</button>
+        </div>
+      </div>
+
+      <div class="tabs-strip" style="margin-bottom:20px;">
+        <button onclick="setGalleryFilter('all')" id="galTab-all" class="gal-tab btn btn-sm btn-gold">All</button>
+        <button onclick="setGalleryFilter('photo')" id="galTab-photo" class="gal-tab btn btn-sm" style="background:rgba(255,255,255,0.08);color:#D4D4D8;">Photos</button>
+        <button onclick="setGalleryFilter('video')" id="galTab-video" class="gal-tab btn btn-sm" style="background:rgba(255,255,255,0.08);color:#D4D4D8;">Videos</button>
+        <button onclick="setGalleryFilter('review')" id="galTab-review" class="gal-tab btn btn-sm" style="background:rgba(255,255,255,0.08);color:#D4D4D8;">Reviews</button>
+      </div>
+
+      <div id="galleryGrid" class="cards-grid-3"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div id="footerLogoContainer" class="brand-logo-box"></div>
+            <div>
+              <h3 class="font-display gold-gradient-text" style="font-size:18px;font-weight:800;">AL HAJI</h3>
+              <p style="font-size:10.5px;letter-spacing:0.16em;color:#A1A1AA;text-transform:uppercase;">Catering & Pakwan Center</p>
+            </div>
+          </div>
+          <p style="font-size:13px;color:#A1A1AA;line-height:1.6;">
+            Serving authentic Pakistani wedding cuisine, aromatic Daigs, and full-scale event management with unmatched taste and hygiene.
+          </p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+          <h4 class="font-display" style="font-size:14px;font-weight:700;color:#fff;text-transform:uppercase;">Direct Booking & Inquiries</h4>
+          <p style="color:#A1A1AA;">📍 <span id="footerAddress">Main Pakwan & Catering Center, Karachi, Pakistan</span></p>
+          <p style="color:#A1A1AA;">📞 <span id="footerPhoneDisplay">+92 300 1234567</span></p>
+          <p style="color:#A1A1AA;">🕒 Daily: 10:00 AM – 12:00 AM (24/7 Event Bookings)</p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <h4 class="font-display" style="font-size:14px;font-weight:700;color:#fff;text-transform:uppercase;">Quick Links</h4>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;font-size:12px;">
+            <a href="#deals" style="padding:7px 12px;border-radius:9px;background:rgba(255,255,255,0.06);">Special Deals</a>
+            <a href="#packages" style="padding:7px 12px;border-radius:9px;background:rgba(255,255,255,0.06);">Packages</a>
+            <a href="#menu" style="padding:7px 12px;border-radius:9px;background:rgba(255,255,255,0.06);">Daig Menu</a>
+            <a href="#calculator" style="padding:7px 12px;border-radius:9px;background:rgba(255,255,255,0.06);">Deal Calculator</a>
+            <button type="button" onclick="openOrderTrackerModal()" style="padding:7px 12px;border-radius:9px;background:rgba(255,255,255,0.06);color:var(--gold);font-weight:700;">Track Order</button>
+          </div>
+
+        </div>
+      </div>
+
+      <div style="padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:#71717A;">
+        <p id="secretOwnerTrigger" onclick="handleSecretOwnerTap()" style="cursor:default;user-select:none;">© 2026 Al Haji Catering and Pakwan Center. All rights reserved.</p>
+        <p>Direct WhatsApp Ordering Enabled</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Bottom Bill / WhatsApp Bar -->
+  <div class="floating-wa-bar">
+    <div style="min-width:0;">
+      <p style="font-size:11px;color:#A1A1AA;font-weight:700;">
+        <span id="floatingCartCount">0</span> Items in Bill
+      </p>
+      <p id="floatingCartTotal" class="font-display" style="font-size:15px;font-weight:800;color:var(--gold);">Rs. 0</p>
+    </div>
+    <button onclick="toggleCartDrawer(true)" class="btn btn-emerald" style="border-radius:999px;padding:10px 18px;">
+      <span>💬 View Bill & Order</span>
+    </button>
+  </div>
+
+  <!-- ==================== ROYAL BILL / INVOICE DRAWER ==================== -->
+  <div id="cartDrawerBackdrop" onclick="toggleCartDrawer(false)" class="backdrop hidden"></div>
+  <aside id="cartDrawer" class="bill-drawer">
+    <div class="bill-drawer-head">
+      <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+        <span style="color:var(--gold);">✦</span>
+        <h3 class="font-display gold-gradient-text" style="font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Al Haji Official Order Bill</h3>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <button onclick="printRoyalBill()" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;">🖨️ Print</button>
+        <button onclick="toggleCartDrawer(false)" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#fff;">✕</button>
+      </div>
+    </div>
+
+    <div class="bill-drawer-scroll">
+      <!-- Royal Invoice Card -->
+      <div id="printableBillArea" class="invoice-paper">
+        <div class="invoice-crest">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <div id="billLogoContainer" class="brand-logo-box" style="width:42px;height:42px;"></div>
+            <div style="min-width:0;">
+              <h4 class="font-display gold-gradient-text" style="font-size:16px;font-weight:800;">AL HAJI</h4>
+              <p style="font-size:9px;letter-spacing:0.16em;color:#D4D4D8;text-transform:uppercase;">Catering & Pakwan</p>
+              <p id="billShopPhone" style="font-size:11px;color:var(--gold);">+92 300 1234567</p>
+            </div>
+          </div>
+          <div style="text-align:right;flex-shrink:0;">
+            <span style="display:inline-block;padding:2px 8px;border-radius:6px;background:var(--gold);color:var(--obsidian);font-size:10px;font-weight:800;">ESTIMATE BILL</span>
+            <p id="billInvoiceNo" style="font-family:monospace;font-size:12px;color:#E4E4E7;margin-top:4px;">#AH-1001</p>
+            <p id="billTodayDate" style="font-size:10px;color:#A1A1AA;"></p>
+          </div>
+        </div>
+
+        <div style="background:#F8F8FA;padding:10px 14px;border-bottom:1px solid #E5E5EA;display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:11px;">
+          <div><span style="color:#71717A;">Customer:</span> <strong id="billPreviewCustName">Guest Customer</strong></div>
+          <div style="text-align:right;"><span style="color:#71717A;">Date:</span> <strong id="billPreviewEventDate">Not Specified</strong></div>
+          <div style="grid-column:span 2;"><span style="color:#71717A;">Venue:</span> <strong id="billPreviewAddress">—</strong></div>
+        </div>
+
+        <div style="padding:14px;">
+          <div class="invoice-table-head">
+            <div>Dish / Package</div>
+            <div style="text-align:center;">Qty</div>
+            <div style="text-align:right;">Amount</div>
+          </div>
+
+          <div id="cartItemsContainer"></div>
+
+          <div style="margin-top:12px;padding-top:12px;border-top:2px solid var(--obsidian);">
+            <div style="display:flex;justify-content:space-between;font-size:12px;color:#52525B;margin-bottom:8px;">
+              <span>Total Items:</span>
+              <strong id="billTotalItemsCount">0</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;background:var(--obsidian);color:#fff;padding:12px 14px;border-radius:12px;">
+              <span class="font-display" style="font-size:13px;color:var(--gold);text-transform:uppercase;">Grand Total</span>
+              <span id="cartTotalAmount" class="font-display" style="font-size:19px;font-weight:800;">Rs. 0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking Details Form -->
+      <div style="background:#fff;padding:14px;border-radius:16px;border:1px solid #E5E5EA;display:flex;flex-direction:column;gap:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;font-weight:800;text-transform:uppercase;">Enter Booking Details</span>
+          <span style="font-size:10px;font-weight:700;color:var(--emerald);">*Required</span>
+        </div>
+
+        <div class="form-grid-2">
+          <input type="text" id="custName" oninput="syncBillPreviewFields()" placeholder="Your Full Name *" class="form-control" />
+          <input type="tel" id="custPhone" placeholder="Mobile Number *" class="form-control" />
+        </div>
+
+        <div class="form-grid-2">
+          <input type="date" id="custEventDate" onchange="syncBillPreviewFields()" class="form-control" />
+          <input type="number" id="custGuests" placeholder="Est. Guests (e.g. 150)" class="form-control" />
+        </div>
+
+        <input type="text" id="custAddress" oninput="syncBillPreviewFields()" placeholder="Event Hall / Delivery Address *" class="form-control" />
+        <input type="text" id="custNotes" placeholder="Special instructions (spice level, daig time)" class="form-control" />
+      </div>
+    </div>
+
+    <div style="padding:14px;background:#fff;border-top:1px solid #E5E5EA;display:flex;flex-direction:column;gap:8px;flex-shrink:0;">
+      <button type="button" onclick="placeOrderOnWhatsApp()" class="btn btn-emerald" style="width:100%;font-size:14px;">
+        Send Bill on WhatsApp
+      </button>
+      <button type="button" onclick="copyOrderBillText()" class="btn btn-obsidian" style="width:100%;">
+        📋 Copy Bill Message
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== WHATSAPP FALLBACK MODAL ==================== -->
+  <div id="whatsappLaunchModal" class="modal-overlay hidden">
+    <div class="modal-box" style="border:2px solid var(--gold);">
+      <div class="modal-header">
+        <h3 class="font-display" style="font-size:17px;font-weight:800;">Order Ready for WhatsApp!</h3>
+        <button onclick="closeModal('whatsappLaunchModal')" style="font-weight:800;padding:4px 8px;">✕</button>
+      </div>
+      <p style="font-size:13px;color:#52525B;">
+        Tap the green button below to open WhatsApp directly with your formatted bill to <strong id="waTargetDisplay"></strong>:
+      </p>
+      <div style="background:#F4F4F5;padding:12px;border-radius:12px;border:1px solid #D4D4D8;max-height:180px;overflow-y:auto;">
+        <pre id="waPreviewText" style="font-size:11px;white-space:pre-wrap;font-family:inherit;"></pre>
+      </div>
+      <a id="waDirectAnchorBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-emerald" style="width:100%;font-size:14px;">
+        Open WhatsApp & Send Now ↗
+      </a>
+      <a id="waNativeAppBtn" href="#" class="btn btn-obsidian" style="width:100%;font-size:13px;">
+        📱 Open WhatsApp App Directly (Mobile)
+      </a>
+      <button type="button" onclick="copyOrderBillText()" class="btn btn-outline-dark" style="width:100%;">
+        Copy Message Manually
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOMER ORDER TRACKER MODAL ==================== -->
+  <div id="orderTrackerModal" class="modal-overlay hidden">
+    <div class="modal-box" style="max-width:640px;border:2px solid var(--gold);">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow-dark" style="margin:0;">Live Booking Status</span>
+          <h3 class="font-display" style="font-size:18px;font-weight:800;">Track Your Order / Booking</h3>
+        </div>
+        <button onclick="closeModal('orderTrackerModal')" style="font-weight:800;padding:4px 8px;">✕</button>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;">
+        <input type="text" id="trackOrderQueryInput" onkeydown="if(event.key==='Enter') renderTrackedOrders()" placeholder="Order ID (e.g. #AH-1234) ya Mobile Number..." class="form-control" style="flex:1;min-width:200px;" />
+        <button type="button" onclick="renderTrackedOrders()" class="btn btn-obsidian">Search Order</button>
+      </div>
+
+      <div id="trackedOrdersList" style="display:flex;flex-direction:column;gap:12px;max-height:55vh;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- ==================== FEEDBACK & MEDIA UPLOAD MODAL ==================== -->
+  <div id="feedbackModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="feedbackModalTitle" class="font-display" style="font-size:17px;font-weight:800;">Add Feedback / Event Media</h3>
+        <button onclick="closeModal('feedbackModal')" style="font-weight:800;padding:4px 8px;">✕</button>
+      </div>
+
+      <div>
+        <label class="field-label">Media Type</label>
+        <select id="fbMediaType" onchange="toggleFeedbackMediaInputs()" class="form-control">
+          <option value="photo">Customer Review + Event Photo</option>
+          <option value="video">Event Video (Upload Clip or Video Link)</option>
+          <option value="review">Text Testimonial Only</option>
+        </select>
+      </div>
+
+      <div class="form-grid-2">
+        <div>
+          <label class="field-label">Client / Event Name *</label>
+          <input type="text" id="fbNameInput" placeholder="e.g. Tariq Mahmood (Walima)" class="form-control" />
+        </div>
+        <div>
+          <label class="field-label">Rating</label>
+          <select id="fbRatingInput" class="form-control">
+            <option value="5">★★★★★ (5.0 Excellent)</option>
+            <option value="4">★★★★☆ (4.0 Very Good)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label">Feedback / Event Caption *</label>
+        <textarea id="fbCommentInput" rows="3" placeholder="Share experience about taste, Daig quality, and catering service..." class="form-control"></textarea>
+      </div>
+
+      <div id="fbPhotoInputGroup">
+        <label class="field-label">Upload Event / Food Photo</label>
+        <input type="file" id="fbPhotoFile" accept="image/*" onchange="handleImageUploadPreview(event, 'fbPhotoPreview')" style="font-size:12px;" />
+        <img id="fbPhotoPreview" class="hidden" style="margin-top:8px;height:90px;width:130px;object-fit:cover;border-radius:10px;" />
+      </div>
+
+      <div id="fbVideoInputGroup" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+        <div>
+          <label class="field-label">YouTube / Video URL</label>
+          <input type="url" id="fbVideoUrlInput" placeholder="https://www.youtube.com/watch?v=..." class="form-control" />
+        </div>
+        <div>
+          <label class="field-label">Or Upload Short Video File (Max ~4MB)</label>
+          <input type="file" id="fbVideoFile" accept="video/*" style="font-size:12px;" />
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:10px;border-top:1px solid #E5E5EA;">
+        <button onclick="closeModal('feedbackModal')" class="btn btn-outline-dark">Cancel</button>
+        <button onclick="saveFeedbackEntry()" class="btn btn-obsidian">Publish Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== OWNER SETTINGS MODAL ==================== -->
+  <div id="ownerSettingsModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="font-display" style="font-size:17px;font-weight:800;">Owner Business & WhatsApp Settings</h3>
+        <button onclick="closeModal('ownerSettingsModal')" style="font-weight:800;padding:4px 8px;">✕</button>
+      </div>
+
+      <div>
+        <label class="field-label">WhatsApp Order Number (with Country Code, no +) *</label>
+        <input type="text" id="setWhatsappInput" placeholder="e.g. 923001234567" class="form-control" />
+      </div>
+
+      <div class="form-grid-2">
+        <div>
+          <label class="field-label">Display Phone Number</label>
+          <input type="text" id="setDisplayPhoneInput" placeholder="+92 300 1234567" class="form-control" />
+        </div>
+        <div>
+          <label class="field-label">Owner PIN</label>
+          <input type="text" id="setPinInput" placeholder="1234" class="form-control" />
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label">Business Address</label>
+        <input type="text" id="setAddressInput" class="form-control" />
+      </div>
+
+      <div>
+        <label class="field-label">Hero Tagline</label>
+        <textarea id="setTaglineInput" rows="2" class="form-control"></textarea>
+      </div>
+
+      <div style="padding:12px;background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <label class="field-label" style="margin:0;color:#0F172A;">Live Cloud Database URL (Firebase)</label>
+          <span id="cloudSyncBadge" style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:#E2E8F0;color:#475569;">Local Only</span>
+        </div>
+        <input type="url" id="setFirebaseUrlInput" placeholder="https://your-project-default-rtdb.firebaseio.com" class="form-control" />
+        <p style="font-size:11px;color:#64748B;line-height:1.45;">
+          Paste your Firebase Realtime Database URL so every menu, rate, logo & order update syncs live for all customers.
+        </p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <button onclick="syncNowToCloud()" type="button" class="btn btn-sm btn-emerald">☁️ Sync to Cloud Now</button>
+          <button onclick="downloadConfiguredHtml()" type="button" class="btn btn-sm btn-obsidian">⬇️ Download Website (.html)</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label">Upload Custom Logo Image</label>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <input type="file" id="setLogoFile" accept="image/*" onchange="handleLogoUpload(event)" style="font-size:12px;" />
+          <button onclick="resetCustomLogo()" type="button" class="btn btn-sm btn-outline-dark">Reset Default</button>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid #E5E5EA;">
+        <button onclick="exportSiteData()" type="button" class="btn btn-sm btn-outline-dark">Download Backup (.json)</button>
+        <button onclick="resetAllDefaults()" type="button" class="btn btn-sm btn-danger-soft">Reset Default Data</button>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:10px;border-top:1px solid #E5E5EA;">
+        <button onclick="closeModal('ownerSettingsModal')" class="btn btn-outline-dark">Cancel</button>
+        <button onclick="saveOwnerSettings()" class="btn btn-obsidian">Save Settings</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== OWNER LOGIN MODAL ==================== -->
+  <div id="ownerLoginModal" class="modal-overlay hidden">
+    <div class="modal-box" style="max-width:380px;">
+      <div class="modal-header">
+        <h3 class="font-display" style="font-size:17px;font-weight:800;">Owner Edit Mode Login</h3>
+        <button onclick="closeModal('ownerLoginModal')" style="font-weight:800;padding:4px 8px;">✕</button>
+      </div>
+      <p style="font-size:13px;color:#52525B;">Enter your private Owner PIN to manage menus, packages, deals, and settings.</p>
+      <input type="password" id="ownerPinInput" onkeydown="if(event.key==='Enter') verifyOwnerPin()" placeholder="Enter Owner PIN" class="form-control" style="text-align:center;font-size:18px;letter-spacing:0.2em;" />
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button onclick="closeModal('ownerLoginModal')" class="btn btn-outline-dark">Cancel</button>
+        <button onclick="verifyOwnerPin()" class="btn btn-obsidian">Unlock Edit Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD / EDIT MENU, PACKAGE OR DEAL MODAL ==================== -->
+  <div id="itemEditorModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="itemModalTitle" class="font-display" style="font-size:17px;font-weight:800;">Add / Edit Item</h3>
+        <button onclick="closeModal('itemEditorModal')" style="font-weight:800;padding:4px 8px;">✕</button>
+      </div>
+
+      <input type="hidden" id="editItemType" />
+      <input type="hidden" id="editItemId" />
+
+      <div>
+        <label class="field-label">Dish / Package / Deal Title *</label>
+        <input type="text" id="itemTitleInput" placeholder="e.g. Special Degi Mutton Biryani" class="form-control" />
+      </div>
+
+      <div class="form-grid-2">
+        <div>
+          <label class="field-label">Price (PKR) *</label>
+          <input type="number" id="itemPriceInput" placeholder="e.g. 12500" class="form-control" />
+        </div>
+        <div>
+          <label class="field-label">Unit / Quantity *</label>
+          <input type="text" id="itemUnitInput" placeholder="e.g. Full Daig (10 Kg)" class="form-control" />
+        </div>
+      </div>
+
+      <div id="itemCategoryGroup">
+        <label class="field-label">Course / Section Heading</label>
+        <select id="itemCategoryInput" class="form-control">
+          <option value="Starters">Starters</option>
+          <option value="Main Course">Main Course</option>
+          <option value="Desserts">Desserts</option>
+          <option value="Others">Others (Rotis, Raita, Drinks)</option>
+        </select>
+      </div>
+
+      <div id="itemBadgeGroup" class="hidden">
+        <label class="field-label">Highlight Badge</label>
+        <input type="text" id="itemBadgeInput" placeholder="e.g. BEST SELLER or SAVE RS. 2000" class="form-control" />
+      </div>
+
+      <div>
+        <label class="field-label">Description / Included Items *</label>
+        <textarea id="itemDescInput" rows="4" placeholder="For Packages, use course headings like:&#10;Starters: Chicken Reshmi Kabab, Fried Fish&#10;Main Course: Mutton Pulao, Shahi Qorma&#10;Desserts: Doodh Dulari, Shahi Kheer&#10;Others: Roghni Naan, Raita, Cold Drinks" class="form-control"></textarea>
+      </div>
+
+      <div>
+        <label class="field-label">Dish / Deal Photo (Optional)</label>
+        <input type="file" id="itemImageFile" accept="image/*" onchange="handleImageUploadPreview(event, 'itemImagePreview')" style="font-size:12px;" />
+        <img id="itemImagePreview" class="hidden" style="margin-top:8px;height:90px;width:130px;object-fit:cover;border-radius:10px;" />
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:8px;padding-top:10px;border-top:1px solid #E5E5EA;">
+        <button onclick="closeModal('itemEditorModal')" class="btn btn-outline-dark">Cancel</button>
+        <button onclick="saveItemForm()" class="btn btn-obsidian">Save & Publish</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="toast-banner hidden">
+    <span style="color:var(--gold);">✦</span>
+    <span id="toastMessage">Notification</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. DEFAULT LOGO SVG (Crafted to match the Al Haji Gold Emblem)
+    // =========================================================================
+    const DEFAULT_LOGO_SVG = `
+      <svg viewBox="0 0 400 400" style="width:100%;height:100%;" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#F9E596"/>
+            <stop offset="45%" stop-color="#D4AF37"/>
+            <stop offset="100%" stop-color="#9A7214"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="400" rx="28" fill="#050505"/>
+        <path d="M150 112 C132 108, 128 72, 158 66 C165 44, 200 40, 212 60 C235 52, 258 76, 244 104 C254 114, 242 126, 232 126 L166 126 C154 126, 146 118, 150 112 Z" fill="url(#goldGrad)"/>
+        <rect x="166" y="131" width="66" height="14" rx="4" fill="url(#goldGrad)"/>
+        <g stroke="url(#goldGrad)" stroke-linecap="round">
+          <path d="M132 135 L254 242" stroke-width="11"/>
+          <path d="M126 128 C142 132, 168 156, 178 172 L166 182 Z" fill="url(#goldGrad)" stroke="none"/>
+          <path d="M266 135 L144 242" stroke-width="10"/>
+          <path d="M254 126 L272 110 M261 133 L279 117 M268 140 L286 124 M275 147 L293 131" stroke-width="3.5"/>
+        </g>
+        <path d="M115 190 C80 185, 72 225, 108 232 C128 235, 138 215, 124 205" fill="none" stroke="url(#goldGrad)" stroke-width="4"/>
+        <path d="M285 190 C320 185, 328 225, 292 232 C272 235, 262 215, 276 205" fill="none" stroke="url(#goldGrad)" stroke-width="4"/>
+        <text x="200" y="298" text-anchor="middle" fill="url(#goldGrad)" font-family="Georgia, serif" font-weight="700" font-size="48" letter-spacing="3">AL HAJI</text>
+        <line x1="68" y1="325" x2="112" y2="325" stroke="url(#goldGrad)" stroke-width="2"/>
+        <text x="200" y="333" text-anchor="middle" fill="url(#goldGrad)" font-family="Georgia, serif" font-weight="600" font-size="22" letter-spacing="4">CATERING</text>
+        <line x1="288" y1="325" x2="332" y2="325" stroke="url(#goldGrad)" stroke-width="2"/>
+        <text x="200" y="364" text-anchor="middle" fill="url(#goldGrad)" font-family="Georgia, serif" font-weight="500" font-size="16" letter-spacing="2.5">AND PAKWAN CENTER</text>
+      </svg>
+    `;
+
+    // =========================================================================
+    // 2. INITIAL DEFAULT DATA
+    // =========================================================================
+    const ORDER_STATUSES = [
+      'Pending WhatsApp Confirmation',
+      'Confirmed & Kitchen Prep',
+      'Daig Cooking / Packing',
+      'Out for Delivery / Setup',
+      'Delivered / Completed'
+    ];
+
+    const DEFAULT_DATA = {
+      settings: {
+        whatsappNumber: '923001234567',
+        displayPhone: '+92 300 1234567',
+        address: 'Main Pakwan & Catering Center, Karachi, Pakistan',
+        tagline: 'From traditional aromatic Daig Biryani & Shahi Qorma to grand Wedding & Corporate catering setups — crafted with pure ingredients, timeless recipes, and royal hospitality.',
+        pin: '1234',
+        customLogo: '',
+        firebaseUrl: 'https://al-haji-catering-default-rtdb.firebaseio.com'
+      },
+      deals: [
+        {
+          id: 'deal-1',
+          title: 'Shadi Mehndi Daig Combo (50 Guests)',
+          badge: 'SAVE RS. 3,500',
+          price: 26500,
+          unit: 'Complete Combo',
+          description: '1 Full Daig Chicken Sindhi Biryani (10 Kg) + 1 Full Daig Chicken Badami Qorma (10 Kg) + 100 Roghni Naan + Zarda Zafrani (5 Kg) + Raita & Salad.',
+          image: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'deal-2',
+          title: 'Niyaz / Family Dawat Daig Bundle',
+          badge: 'BEST SELLER',
+          price: 14800,
+          unit: '25–30 Guests',
+          description: '1 Full Daig Degi Chicken Pulao (10 Kg) + Shahi Kheer (4 Kg) + Kachumber Salad & Mint Raita. Delivered hot in sealed Daig.',
+          image: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'deal-3',
+          title: 'Corporate Executive Lunch Box Deal',
+          badge: 'MIN 20 BOXES',
+          price: 650,
+          unit: 'Per Box',
+          description: 'Chicken Tikka Biryani + 1 Seekh Kabab + Raita + Gulab Jamun + Spoon & Tissue in hygienic luxury meal box.',
+          image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80'
+        }
+      ],
+      packages: [
+        {
+          id: 'pkg-1',
+          title: 'Silver Mehndi / Nikkah Package',
+          badge: 'CLASSIC CHOICE',
+          price: 1350,
+          unit: 'Per Head (Min 100)',
+          courses: {
+            'Starters': ['Chicken Seekh Kabab', 'Crispy Spring Rolls & Mint Chutney'],
+            'Main Course': ['Chicken Sindhi Biryani', 'Chicken Badami Qorma'],
+            'Desserts': ['Doodh Dulari', 'Zafrani Zarda'],
+            'Others': ['Live Tandoor Roghni Naan & Taftan', 'Fresh Salad Bar & Mint Raita', 'Mineral Water']
+          },
+          description: 'Starters: Chicken Seekh Kabab, Crispy Spring Rolls\nMain Course: Chicken Sindhi Biryani, Chicken Badami Qorma\nDesserts: Doodh Dulari, Zafrani Zarda\nOthers: Live Tandoor Naan & Taftan, Salad Bar, Mint Raita, Mineral Water'
+        },
+        {
+          id: 'pkg-2',
+          title: 'Gold Barat / Walima Package',
+          badge: 'MOST POPULAR',
+          price: 1950,
+          unit: 'Per Head (Min 150)',
+          courses: {
+            'Starters': ['Beef Seekh Kabab', 'Chicken Malai Boti', 'Dahi Bhallay & Chana Chaat'],
+            'Main Course': ['Mutton Zafrani Pulao', 'Chicken White Karahi', 'Chicken Dum Biryani'],
+            'Desserts': ['Shahi Tukray', 'Special Gajrela / Rabri Kheer'],
+            'Others': ['Live Roghni Naan & Puri Paratha', '4 Assorted Salads & Raita', 'Soft Drinks & Kashmiri Green Tea']
+          },
+          description: 'Starters: Beef Seekh Kabab, Chicken Malai Boti, Chana Chaat\nMain Course: Mutton Zafrani Pulao, Chicken White Karahi, Chicken Dum Biryani\nDesserts: Shahi Tukray, Special Gajrela / Rabri Kheer\nOthers: Live Naan & Puri Paratha, 4 Salads, Soft Drinks & Green Tea'
+        },
+        {
+          id: 'pkg-3',
+          title: 'Al Haji Royal Grand Banquet',
+          badge: 'VIP ROYAL',
+          price: 2650,
+          unit: 'Per Head (Min 200)',
+          courses: {
+            'Starters': ['Mutton Chops', 'Reshmi Kabab', 'Lahori Fried Fish & Tartar Sauce'],
+            'Main Course': ['Mutton Kunna / Shahi Qorma', 'Chicken Dum Biryani', 'Mutton White Karahi'],
+            'Desserts': ['Live Hot Jalebi & Rabri', 'Shahi Badami Kheer', 'Fruit Trifle'],
+            'Others': ['Assorted Naan & Taftan', 'Welcome Drinks & Mocktails', 'VIP Crockery & Waiters']
+          },
+          description: 'Starters: Mutton Chops, Reshmi Kabab, Fried Fish\nMain Course: Mutton Kunna / Shahi Qorma, Chicken Dum Biryani, Mutton White Karahi\nDesserts: Live Jalebi & Rabri, Shahi Kheer, Fruit Trifle\nOthers: Assorted Naan, Welcome Drinks & VIP Crockery'
+        }
+      ],
+      menu: [
+        {
+          id: 'm-5',
+          title: 'Charcoal Malai Boti & Seekh Kabab Platter',
+          category: 'Starters',
+          price: 2400,
+          unit: 'Per Kg / Dozen',
+          description: 'Melt-in-mouth creamy chicken malai boti paired with juicy spiced beef seekh kababs grilled over live coals.',
+          image: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'm-8',
+          title: 'Lahori Masala Fried Fish & Tartar Sauce',
+          category: 'Starters',
+          price: 2800,
+          unit: 'Per Kg',
+          description: 'Boneless finger fish marinated in ajwain, lemon, and traditional Lahori spices, fried golden crisp.',
+          image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'm-1',
+          title: 'Special Degi Chicken Sindhi Biryani',
+          category: 'Main Course',
+          price: 11500,
+          unit: 'Full Daig (10 Kg)',
+          description: 'Long-grain Sella rice layered with spicy marinated chicken, aloo bukhara, saffron aroma, and fried onions. Serves 35–40 guests.',
+          image: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'm-2',
+          title: 'Mutton Zafrani Yakhni Pulao',
+          category: 'Main Course',
+          price: 19500,
+          unit: 'Full Daig (10 Kg)',
+          description: 'Tender mutton cooked in rich aromatic bone broth with whole spices, saffron, and golden caramelized onions.',
+          image: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'm-3',
+          title: 'Shahi Chicken Badami Qorma',
+          category: 'Main Course',
+          price: 12500,
+          unit: 'Full Daig (10 Kg)',
+          description: 'Traditional Delhi-style royal qorma slow-cooked with yogurt, browned onions, cardamom, and roasted almonds.',
+          image: 'https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'm-4',
+          title: 'Mutton Peshawari / White Karahi',
+          category: 'Main Course',
+          price: 3400,
+          unit: 'Per Kg',
+          description: 'Fresh mutton cooked on high flame with black pepper, green chilies, ginger juliennes, and rich cream.',
+          image: 'https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'm-6',
+          title: 'Royal Doodh Dulari / Shahi Kheer',
+          category: 'Desserts',
+          price: 7500,
+          unit: '5 Kg Handi',
+          description: 'Slow-reduced creamy milk dessert loaded with khoya, pistachios, almonds, and colorful vermicelli.',
+          image: 'https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'm-9',
+          title: 'Zafrani Mutanjan & Shahi Zarda',
+          category: 'Desserts',
+          price: 8500,
+          unit: 'Full Daig (8 Kg)',
+          description: 'Aromatic sweet saffron rice garnished with khoya, cham cham, ashrafiyan, almonds, and cashews.',
+          image: 'https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'm-7',
+          title: 'Roghni Naan & Taftan Basket',
+          category: 'Others',
+          price: 60,
+          unit: 'Per Piece',
+          description: 'Freshly baked sesame-topped Roghni Naan and slightly sweet aromatic Shahi Taftan.',
+          image: 'https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'm-10',
+          title: 'Fresh Kachumber Salad & Mint Raita',
+          category: 'Others',
+          price: 1800,
+          unit: 'For 40 Guests',
+          description: 'Crisp garden salad platter served with fresh yogurt zeera & podina raita.',
+          image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80'
+        }
+      ],
+      gallery: [
+        {
+          id: 'gal-1',
+          type: 'photo',
+          name: 'Haji Usman & Family (Barat Event)',
+          rating: 5,
+          comment: 'Al Haji Catering handled 450 guests at our son’s Barat. The Mutton Pulao and Badami Qorma were praised by every single guest!',
+          mediaUrl: 'https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=900&q=80'
+        },
+        {
+          id: 'gal-2',
+          type: 'photo',
+          name: 'Dr. Salman Ahmed (Daig Order)',
+          rating: 5,
+          comment: 'Ordered 3 Daigs of Chicken Sindhi Biryani and Zarda. Arrived right on time, piping hot, with generous meat portions.',
+          mediaUrl: 'https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=900&q=80'
+        },
+        {
+          id: 'gal-3',
+          type: 'review',
+          name: 'Ayesha Kamran (Mehndi Setup)',
+          rating: 5,
+          comment: 'Very clean crockery, polite waiters, and authentic Pakwan taste. Ordering via WhatsApp was super smooth and transparent.',
+          mediaUrl: ''
+        }
+      ],
+      orders: []
+    };
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT
+    // =========================================================================
+    const STORAGE_KEY = 'al_haji_catering_data_v3';
+    const COURSE_ORDER = ['Starters', 'Main Course', 'Desserts', 'Others'];
+
+    function loadAppData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            settings: { ...DEFAULT_DATA.settings, ...(parsed.settings || {}) },
+            deals: Array.isArray(parsed.deals) ? parsed.deals : JSON.parse(JSON.stringify(DEFAULT_DATA.deals)),
+            packages: Array.isArray(parsed.packages) ? parsed.packages : JSON.parse(JSON.stringify(DEFAULT_DATA.packages)),
+            menu: Array.isArray(parsed.menu) ? parsed.menu : JSON.parse(JSON.stringify(DEFAULT_DATA.menu)),
+            gallery: Array.isArray(parsed.gallery) ? parsed.gallery : JSON.parse(JSON.stringify(DEFAULT_DATA.gallery)),
+            orders: Array.isArray(parsed.orders) ? parsed.orders : []
+          };
+        }
+      } catch (e) {
+        console.warn('Could not load saved data:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function cleanFirebaseBase(url) {
+      return String(url || '').trim().replace(/\/+$/, '');
+    }
+
+    function updateCloudBadge(statusText, isSynced) {
+      const badge = document.getElementById('cloudSyncBadge');
+      if (!badge) return;
+      badge.textContent = statusText;
+      badge.style.background = isSynced ? '#DCFCE7' : '#E2E8F0';
+      badge.style.color = isSynced ? '#166534' : '#475569';
+    }
+
+    async function pushAppDataToCloud(showSuccessToast = false) {
+      const base = cleanFirebaseBase(appData.settings.firebaseUrl);
+      if (!base || !base.startsWith('https://')) {
+        updateCloudBadge('Local Only', false);
+        return false;
+      }
+      try {
+        updateCloudBadge('Syncing...', false);
+        const res = await fetch(`${base}/alhajiData.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(appData)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        updateCloudBadge('Cloud Synced ✓', true);
+        if (showSuccessToast) showToast('Live Cloud Database synced!');
+        return true;
+      } catch (err) {
+        console.warn('Cloud sync failed:', err);
+        updateCloudBadge('Sync Error', false);
+        if (showSuccessToast) showToast('Could not sync to Firebase. Check URL & Rules.');
+        return false;
+      }
+    }
+
+    async function loadFromCloud() {
+      const base = cleanFirebaseBase(appData.settings.firebaseUrl);
+      if (!base || !base.startsWith('https://')) {
+        updateCloudBadge('Local Only', false);
+        return;
+      }
+      try {
+        const res = await fetch(`${base}/alhajiData.json`);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const remote = await res.json();
+        if (remote && typeof remote === 'object') {
+          appData = {
+            settings: { ...DEFAULT_DATA.settings, ...(remote.settings || {}), firebaseUrl: base },
+            deals: Array.isArray(remote.deals) ? remote.deals : appData.deals,
+            packages: Array.isArray(remote.packages) ? remote.packages : appData.packages,
+            menu: Array.isArray(remote.menu) ? remote.menu : appData.menu,
+            gallery: Array.isArray(remote.gallery) ? remote.gallery : appData.gallery,
+            orders: Array.isArray(remote.orders) ? remote.orders : appData.orders
+          };
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+          renderBranding(); renderDeals(); renderPackages(); renderCategoryTabs();
+          renderMenu(); renderCalculatorDishes(); recalculateCustomDeal(); renderGallery();
+        }
+        updateCloudBadge('Cloud Synced ✓', true);
+      } catch (err) {
+        console.warn('Cloud load failed:', err);
+        updateCloudBadge('Offline / Local', false);
+      }
+    }
+
+    function saveAppData(syncCloud = true) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+      } catch (e) {
+        console.warn('Could not save data:', e);
+      }
+      if (syncCloud && cleanFirebaseBase(appData.settings.firebaseUrl)) {
+        pushAppDataToCloud(false);
+      }
+    }
+
+    function syncNowToCloud() {
+      const inputUrl = document.getElementById('setFirebaseUrlInput')?.value.trim();
+      if (inputUrl) appData.settings.firebaseUrl = inputUrl;
+      if (!cleanFirebaseBase(appData.settings.firebaseUrl)) {
+        showToast('Please paste your Firebase Realtime Database URL first.');
+        return;
+      }
+      saveAppData(false);
+      pushAppDataToCloud(true);
+    }
+
+    function downloadConfiguredHtml() {
+      const inputUrl = document.getElementById('setFirebaseUrlInput')?.value.trim();
+      if (inputUrl !== undefined) appData.settings.firebaseUrl = cleanFirebaseBase(inputUrl);
+      saveAppData(false);
+
+      const clone = document.documentElement.cloneNode(true);
+      ['ownerTopBar', 'ownerSettingsModal', 'ownerLoginModal', 'itemEditorModal', 'feedbackModal', 'orderTrackerModal', 'whatsappLaunchModal', 'toastBox', 'mobileMenu', 'cartDrawerBackdrop'].forEach(id => {
+        const el = clone.querySelector('#' + id);
+        if (el) el.classList.add('hidden');
+      });
+      const drawer = clone.querySelector('#cartDrawer');
+      if (drawer) drawer.classList.remove('open');
+      clone.querySelectorAll('.owner-only').forEach(el => el.classList.add('hidden'));
+      ['dealsGrid', 'packagesGrid', 'menuGrid', 'galleryGrid', 'calculatorDishesList', 'cartItemsContainer'].forEach(id => {
+        const el = clone.querySelector('#' + id);
+        if (el) el.innerHTML = '';
+      });
+
+      let html = clone.outerHTML;
+      const defaultBlockRegex = /const DEFAULT_DATA = \{[\s\S]*?\n    \};/;
+      const bakedDefault = 'const DEFAULT_DATA = ' + JSON.stringify(appData, null, 2) + ';';
+      if (defaultBlockRegex.test(html)) {
+        html = html.replace(defaultBlockRegex, () => bakedDefault);
+      }
+      const blob = new Blob(['<!DOCTYPE html>\n' + html], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Clean index.html downloaded!');
+    }
+
+    let appData = loadAppData();
+    let cart = [];
+    let isOwnerMode = false;
+    let activeCategory = 'All';
+    let activeGalleryFilter = 'all';
+    let tempUploadedBase64 = '';
+    const currentInvoiceNumber = 'AH-' + Math.floor(1000 + Math.random() * 9000);
+
+    function normalizeCourseSection(rawCat) {
+      const c = String(rawCat || '').toLowerCase();
+      if (c.includes('starter') || c.includes('bbq') || c.includes('kabab') || c.includes('fish')) return 'Starters';
+      if (c.includes('dessert') || c.includes('sweet') || c.includes('kheer') || c.includes('zarda')) return 'Desserts';
+      if (c.includes('other') || c.includes('side') || c.includes('roti') || c.includes('naan') || c.includes('drink') || c.includes('salad')) return 'Others';
+      return 'Main Course';
+    }
+
+    function renderBranding() {
+      const logoMarkup = appData.settings.customLogo
+        ? `<img src="${appData.settings.customLogo}" alt="Al Haji Logo" style="width:100%;height:100%;object-fit:contain;border-radius:8px;" />`
+        : DEFAULT_LOGO_SVG;
+
+      ['headerLogoContainer', 'heroLogoContainer', 'heroMobileLogoContainer', 'footerLogoContainer', 'billLogoContainer'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = logoMarkup;
+      });
+
+      const taglineEl = document.getElementById('heroTagline');
+      if (taglineEl) taglineEl.textContent = appData.settings.tagline;
+
+      const addrEl = document.getElementById('footerAddress');
+      if (addrEl) addrEl.textContent = appData.settings.address;
+
+      const phoneEl = document.getElementById('footerPhoneDisplay');
+      if (phoneEl) phoneEl.textContent = appData.settings.displayPhone;
+
+      const billPhoneEl = document.getElementById('billShopPhone');
+      if (billPhoneEl) billPhoneEl.textContent = appData.settings.displayPhone;
+
+      const invEl = document.getElementById('billInvoiceNo');
+      if (invEl) invEl.textContent = '#' + currentInvoiceNumber;
+
+      const dateEl = document.getElementById('billTodayDate');
+      if (dateEl) dateEl.textContent = new Date().toLocaleDateString('en-GB');
+
+      const heroWaEl = document.getElementById('heroWhatsappDirectLink');
+      if (heroWaEl) prepareDirectWhatsAppLink(heroWaEl);
+    }
+
+    function getCartQty(id) {
+      const found = cart.find(c => c.id === id);
+      return found ? found.qty : 0;
+    }
+
+    function renderActionStepper(id, type, btnClass, labelText) {
+      const qty = getCartQty(id);
+      if (qty > 0) {
+        return `
+          <div style="display:inline-flex;align-items:center;gap:6px;background:var(--obsidian);color:#fff;padding:4px 8px;border-radius:9px;border:1px solid var(--gold);">
+            <button type="button" onclick="changeCartQty('${id}', -1)" style="width:24px;height:24px;border-radius:6px;background:rgba(255,255,255,0.14);color:#fff;font-weight:800;">-</button>
+            <span style="min-width:18px;text-align:center;font-size:12px;font-weight:800;color:var(--gold);">${qty}</span>
+            <button type="button" onclick="changeCartQty('${id}', 1)" style="width:24px;height:24px;border-radius:6px;background:var(--gold);color:var(--obsidian);font-weight:800;">+</button>
+          </div>
+        `;
+      }
+      return `<button onclick="addToCart('${id}', '${type}')" class="btn btn-sm ${btnClass}">${labelText}</button>`;
+    }
+
+    function renderDeals() {
+      const grid = document.getElementById('dealsGrid');
+      if (!grid) return;
+      grid.innerHTML = appData.deals.map(deal => `
+        <div class="light-card">
+          <div>
+            <div class="card-img-wrap">
+              <img src="${deal.image || ''}" onerror="this.style.display='none'" alt="${escapeHtml(deal.title)}" />
+              <span class="card-badge-top-left">${escapeHtml(deal.badge || 'SPECIAL DEAL')}</span>
+            </div>
+            <div class="card-body">
+              <h3 class="font-display" style="font-size:16.5px;font-weight:700;color:var(--obsidian);line-height:1.3;">${escapeHtml(deal.title)}</h3>
+              <p style="font-size:11.5px;font-weight:700;color:var(--gold-dark);margin-top:4px;">${escapeHtml(deal.unit)}</p>
+              <p style="font-size:13px;color:var(--text-muted-light);margin-top:8px;line-height:1.5;">${escapeHtml(deal.description)}</p>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span style="font-size:17px;font-weight:800;color:var(--obsidian);">Rs. ${Number(deal.price).toLocaleString()}</span>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button onclick="openItemModal('deal', '${deal.id}')" class="owner-only ${isOwnerMode ? '' : 'hidden'} btn btn-sm btn-outline-dark">Edit</button>
+              <button onclick="deleteItem('deal', '${deal.id}')" class="owner-only ${isOwnerMode ? '' : 'hidden'} btn btn-sm btn-danger-soft">Del</button>
+              ${renderActionStepper(deal.id, 'deal', 'btn-obsidian', '+ Add Deal')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function parsePackageCourses(pkg) {
+      const grouped = { 'Starters': [], 'Main Course': [], 'Desserts': [], 'Others': [] };
+
+      if (pkg.courses && typeof pkg.courses === 'object') {
+        COURSE_ORDER.forEach(sec => {
+          if (Array.isArray(pkg.courses[sec])) grouped[sec] = [...pkg.courses[sec]];
+        });
+      }
+
+      const hasAny = COURSE_ORDER.some(sec => grouped[sec].length > 0);
+      if (!hasAny && pkg.description) {
+        let currentSection = 'Main Course';
+        String(pkg.description).split(/\r?\n/).forEach(rawLine => {
+          const line = rawLine.trim();
+          if (!line) return;
+          const lower = line.toLowerCase();
+          if (lower.startsWith('starters:') || lower.startsWith('starter:')) {
+            currentSection = 'Starters';
+            const rest = line.split(':').slice(1).join(':').trim();
+            if (rest) grouped[currentSection].push(...rest.split(',').map(s => s.trim()).filter(Boolean));
+          } else if (lower.startsWith('main course:') || lower.startsWith('main:') || lower.startsWith('mains:')) {
+            currentSection = 'Main Course';
+            const rest = line.split(':').slice(1).join(':').trim();
+            if (rest) grouped[currentSection].push(...rest.split(',').map(s => s.trim()).filter(Boolean));
+          } else if (lower.startsWith('desserts:') || lower.startsWith('dessert:') || lower.startsWith('sweets:')) {
+            currentSection = 'Desserts';
+            const rest = line.split(':').slice(1).join(':').trim();
+            if (rest) grouped[currentSection].push(...rest.split(',').map(s => s.trim()).filter(Boolean));
+          } else if (lower.startsWith('others:') || lower.startsWith('other:') || lower.startsWith('beverages:') || lower.startsWith('sides:')) {
+            currentSection = 'Others';
+            const rest = line.split(':').slice(1).join(':').trim();
+            if (rest) grouped[currentSection].push(...rest.split(',').map(s => s.trim()).filter(Boolean));
+          } else {
+            grouped[currentSection].push(...line.split(',').map(s => s.trim()).filter(Boolean));
+          }
+        });
+      }
+      return grouped;
+    }
+
+    function renderPackages() {
+      const grid = document.getElementById('packagesGrid');
+      if (!grid) return;
+
+      grid.innerHTML = appData.packages.map((pkg, idx) => {
+        const isRoyal = idx === appData.packages.length - 1;
+        const courses = parsePackageCourses(pkg);
+
+        const courseBlocksHtml = COURSE_ORDER.map(sec => {
+          const items = courses[sec] || [];
+          if (!items.length) return '';
+          return `
+            <div style="padding-top:10px;border-top:1px solid ${isRoyal ? '#E5E5EA' : 'rgba(255,255,255,0.09)'};">
+              <p style="font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:5px;color:${isRoyal ? 'var(--gold-dark)' : 'var(--gold)'};">${sec}</p>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:4px;">
+                ${items.map(line => `
+                  <li style="display:flex;align-items:flex-start;gap:7px;font-size:12.5px;color:${isRoyal ? '#3F3F46' : '#D4D4D8'};line-height:1.45;">
+                    <span style="color:${isRoyal ? 'var(--obsidian)' : 'var(--gold)'};font-weight:800;">✦</span>
+                    <span>${escapeHtml(line)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          `;
+        }).join('');
+
+        return `
+          <div class="${isRoyal ? 'pkg-card-royal' : 'pkg-card-dark'}">
+            <div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+                <span style="font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.1em;padding:4px 10px;border-radius:999px;background:${isRoyal ? 'var(--obsidian)' : 'rgba(212,175,55,0.14)'};color:var(--gold);">
+                  ${escapeHtml(pkg.badge || 'PACKAGE')}
+                </span>
+                <span style="font-size:11.5px;font-weight:600;color:${isRoyal ? '#71717A' : '#A1A1AA'};">${escapeHtml(pkg.unit)}</span>
+              </div>
+
+              <h3 class="font-display" style="font-size:19px;font-weight:700;line-height:1.25;">${escapeHtml(pkg.title)}</h3>
+
+              <div style="margin:10px 0 14px;padding-bottom:12px;border-bottom:1px solid ${isRoyal ? '#E5E5EA' : 'rgba(255,255,255,0.1)'};">
+                <span style="font-size:26px;font-weight:800;color:${isRoyal ? 'var(--obsidian)' : 'var(--gold)'};">Rs. ${Number(pkg.price).toLocaleString()}</span>
+                <span style="font-size:12px;color:${isRoyal ? '#71717A' : '#A1A1AA'};"> / head</span>
+              </div>
+
+              <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:18px;">
+                ${courseBlocksHtml}
+              </div>
+            </div>
+
+            <div style="padding-top:12px;border-top:1px solid ${isRoyal ? '#E5E5EA' : 'rgba(255,255,255,0.1)'};display:flex;flex-direction:column;gap:8px;">
+              <button onclick="addToCart('${pkg.id}', 'package')" class="btn ${isRoyal ? 'btn-obsidian' : 'btn-gold'}" style="width:100%;">
+                ${getCartQty(pkg.id) > 0 ? `✓ Selected (${getCartQty(pkg.id)}) — Add Another` : 'Select Package & Add to Bill'}
+              </button>
+              <div class="owner-only ${isOwnerMode ? '' : 'hidden'}" style="display:flex;gap:8px;">
+                <button onclick="openItemModal('package', '${pkg.id}')" class="btn btn-sm btn-outline-dark" style="flex:1;">Edit Package</button>
+                <button onclick="deleteItem('package', '${pkg.id}')" class="btn btn-sm btn-danger-soft">Delete</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderCategoryTabs() {
+      const categories = ['All', ...COURSE_ORDER];
+      const tabsEl = document.getElementById('categoryTabs');
+      if (!tabsEl) return;
+
+      tabsEl.innerHTML = categories.map(cat => {
+        const active = activeCategory === cat;
+        return `
+          <button onclick="selectCategory('${cat}')" class="btn btn-sm" style="flex-shrink:0;${
+            active
+              ? 'background:var(--obsidian);color:var(--gold);border:1px solid var(--obsidian);'
+              : 'background:#FFFFFF;color:#3F3F46;border:1px solid #E5E5EA;'
+          }">${cat}</button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategoryTabs();
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const search = (document.getElementById('menuSearchInput')?.value || '').toLowerCase().trim();
+      const grid = document.getElementById('menuGrid');
+      if (!grid) return;
+
+      const filteredAll = appData.menu.filter(item => {
+        const sec = normalizeCourseSection(item.category);
+        const matchesCat = activeCategory === 'All' || sec === activeCategory;
+        const matchesSearch = !search ||
+          item.title.toLowerCase().includes(search) ||
+          item.description.toLowerCase().includes(search) ||
+          sec.toLowerCase().includes(search);
+        return matchesCat && matchesSearch;
+      });
+
+      if (!filteredAll.length) {
+        grid.innerHTML = `<p style="color:#71717A;font-size:14px;padding:32px 0;text-align:center;">No dishes found matching your filter.</p>`;
+        return;
+      }
+
+      const sectionsToRender = activeCategory === 'All' ? COURSE_ORDER : [activeCategory];
+
+      grid.innerHTML = sectionsToRender.map(secName => {
+        const sectionItems = filteredAll.filter(item => normalizeCourseSection(item.category) === secName);
+        if (!sectionItems.length) return '';
+
+        return `
+          <div>
+            <div class="course-heading-bar">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span style="width:6px;height:22px;border-radius:99px;background:var(--gold-dark);display:inline-block;"></span>
+                <h3 class="font-display" style="font-size:20px;font-weight:700;color:var(--obsidian);">${escapeHtml(secName)}</h3>
+              </div>
+              <span style="font-size:11px;font-weight:800;text-transform:uppercase;padding:3px 10px;border-radius:999px;background:#FFFFFF;border:1px solid #E5E5EA;color:#52525B;">
+                ${sectionItems.length} ${sectionItems.length === 1 ? 'Item' : 'Items'}
+              </span>
+            </div>
+
+            <div class="cards-grid-3">
+              ${sectionItems.map(item => `
+                <div class="menu-card">
+                  <div class="menu-card-media">
+                    <img src="${item.image || ''}" onerror="this.style.display='none'" alt="${escapeHtml(item.title)}" />
+                  </div>
+                  <div class="menu-card-content">
+                    <div>
+                      <h4 class="font-display" style="font-size:15px;font-weight:700;color:var(--obsidian);line-height:1.25;">${escapeHtml(item.title)}</h4>
+                      <p style="font-size:11px;font-weight:700;color:var(--gold-dark);margin-top:2px;">${escapeHtml(item.unit)}</p>
+                      <p style="font-size:12px;color:var(--text-muted-light);margin-top:5px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${escapeHtml(item.description)}</p>
+                    </div>
+                    <div class="menu-card-bottom">
+                      <span style="font-size:15.5px;font-weight:800;color:var(--obsidian);">Rs. ${Number(item.price).toLocaleString()}</span>
+                      <div style="display:flex;align-items:center;gap:5px;">
+                        <button onclick="openItemModal('menu', '${item.id}')" class="owner-only ${isOwnerMode ? '' : 'hidden'} btn btn-sm btn-outline-dark">Edit</button>
+                        <button onclick="deleteItem('menu', '${item.id}')" class="owner-only ${isOwnerMode ? '' : 'hidden'} btn btn-sm btn-danger-soft">Del</button>
+                        ${renderActionStepper(item.id, 'menu', 'btn-obsidian', '+ Add')}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setGalleryFilter(filter) {
+      activeGalleryFilter = filter;
+      document.querySelectorAll('.gal-tab').forEach(btn => {
+        btn.classList.remove('btn-gold');
+        btn.style.background = 'rgba(255,255,255,0.08)';
+        btn.style.color = '#D4D4D8';
+      });
+      const activeBtn = document.getElementById(`galTab-${filter}`);
+      if (activeBtn) {
+        activeBtn.style.background = '';
+        activeBtn.style.color = '';
+        activeBtn.classList.add('btn-gold');
+      }
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const filtered = appData.gallery.filter(item => activeGalleryFilter === 'all' || item.type === activeGalleryFilter);
+      const grid = document.getElementById('galleryGrid');
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="color:#A1A1AA;font-size:14px;padding:32px 0;text-align:center;">No items in this category yet.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(entry => {
+        let mediaBlock = '';
+        if (entry.type === 'photo' && entry.mediaUrl) {
+          mediaBlock = `
+            <div style="aspect-ratio:16/10;background:#050507;overflow:hidden;">
+              <img src="${entry.mediaUrl}" onerror="this.style.display='none'" alt="${escapeHtml(entry.name)}" style="width:100%;height:100%;object-fit:cover;" />
+            </div>
+          `;
+        } else if (entry.type === 'video' && entry.mediaUrl) {
+          const ytEmbed = getYouTubeEmbedUrl(entry.mediaUrl);
+          mediaBlock = ytEmbed
+            ? `<div style="aspect-ratio:16/10;background:#050507;"><iframe src="${ytEmbed}" style="width:100%;height:100%;border:0;" allowfullscreen></iframe></div>`
+            : `<div style="aspect-ratio:16/10;background:#050507;"><video src="${entry.mediaUrl}" controls style="width:100%;height:100%;object-fit:cover;"></video></div>`;
+        }
+
+        const stars = '★'.repeat(Number(entry.rating) || 5);
+
+        return `
+          <div class="gallery-card">
+            <div>
+              ${mediaBlock}
+              <div style="padding:16px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                  <span style="color:var(--gold);font-size:14px;">${stars}</span>
+                  <span style="font-size:10px;text-transform:uppercase;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,0.08);color:#D4D4D8;">${entry.type}</span>
+                </div>
+                <p style="font-size:13px;color:#E4E4E7;font-style:italic;line-height:1.55;">"${escapeHtml(entry.comment)}"</p>
+              </div>
+            </div>
+            <div style="padding:12px 16px;border-top:1px solid rgba(255,255,255,0.09);display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:12px;font-weight:700;color:#fff;">— ${escapeHtml(entry.name)}</span>
+              <button onclick="deleteGalleryItem('${entry.id}')" class="owner-only ${isOwnerMode ? '' : 'hidden'}" style="font-size:12px;color:#F87171;font-weight:700;">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function getYouTubeEmbedUrl(url) {
+      if (!url) return null;
+      const regExp = /(?:youtube\.com\/(?:[^\/]+\/.+\/|(?:v|e(?:mbed)?)\/|.*[?&]v=)|youtu\.be\/)([^"&?\/\s]{11})/;
+      const match = url.match(regExp);
+      return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+    }
+
+    // =========================================================================
+    // 4B. CUSTOM DEAL CALCULATOR
+    // =========================================================================
+    let selectedCalcDishIds = new Set(['m-1', 'm-3', 'm-6', 'm-7']);
+
+    function setCalcGuests(count) {
+      document.getElementById('calcGuestInput').value = count;
+      document.querySelectorAll('#guestPresetsStrip .preset-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.textContent.trim()) === count);
+      });
+      recalculateCustomDeal();
+    }
+
+    function resetCalculatorSelections() {
+      selectedCalcDishIds.clear();
+      document.getElementById('addonCrockery').checked = false;
+      document.getElementById('addonDrinks').checked = false;
+      renderCalculatorDishes();
+      recalculateCustomDeal();
+    }
+
+    function toggleCalcDish(id) {
+      if (selectedCalcDishIds.has(id)) selectedCalcDishIds.delete(id);
+      else selectedCalcDishIds.add(id);
+      renderCalculatorDishes();
+      recalculateCustomDeal();
+    }
+
+    function renderCalculatorDishes() {
+      const container = document.getElementById('calculatorDishesList');
+      if (!container) return;
+
+      container.innerHTML = COURSE_ORDER.map(sectionName => {
+        const items = appData.menu.filter(item => normalizeCourseSection(item.category) === sectionName);
+        if (!items.length) return '';
+
+        return `
+          <div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+              <span class="eyebrow-gold" style="margin:0;">${sectionName}</span>
+              <span style="flex:1;height:1px;background:rgba(255,255,255,0.1);"></span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              ${items.map(item => {
+                const isSelected = selectedCalcDishIds.has(item.id);
+                return `
+                  <label class="calc-dish-row ${isSelected ? 'selected' : ''}">
+                    <div style="display:flex;align-items:center;gap:10px;min-width:0;flex:1;">
+                      <input type="checkbox" ${isSelected ? 'checked' : ''} onchange="toggleCalcDish('${item.id}')" style="width:18px;height:18px;accent-color:#D4AF37;flex-shrink:0;" />
+                      <div style="min-width:0;">
+                        <span style="font-size:13px;font-weight:700;display:block;line-height:1.3;">${escapeHtml(item.title)}</span>
+                        <span style="font-size:11px;color:#A1A1AA;">${escapeHtml(item.unit)}</span>
+                      </div>
+                    </div>
+                    <span style="font-size:12.5px;font-weight:800;color:var(--gold);flex-shrink:0;">Rs. ${Number(item.price).toLocaleString()}</span>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function computeCalculatorBreakdown() {
+      const guests = Math.max(10, Number(document.getElementById('calcGuestInput')?.value) || 100);
+      const lineItems = [];
+
+      appData.menu.forEach(item => {
+        if (!selectedCalcDishIds.has(item.id)) return;
+        const unitLower = (item.unit || '').toLowerCase();
+        let qty = 1;
+        let qtyLabel = '';
+
+        if (unitLower.includes('10 kg') || unitLower.includes('daig')) {
+          qty = Math.max(1, Math.ceil(guests / 35));
+          qtyLabel = `${qty} Daig (${qty * 10} Kg)`;
+        } else if (unitLower.includes('5 kg') || unitLower.includes('handi')) {
+          qty = Math.max(1, Math.ceil(guests / 40));
+          qtyLabel = `${qty} Handi (${qty * 5} Kg)`;
+        } else if (unitLower.includes('per kg') || unitLower.includes('dozen')) {
+          qty = Math.max(1, Math.ceil(guests / 8));
+          qtyLabel = `${qty} Kg/Dz`;
+        } else if (unitLower.includes('per piece') || unitLower.includes('naan')) {
+          qty = Math.ceil(guests * 1.5);
+          qtyLabel = `${qty} Pcs`;
+        } else {
+          qty = Math.max(1, Math.ceil(guests / 25));
+          qtyLabel = `${qty}x`;
+        }
+
+        lineItems.push({
+          id: item.id,
+          title: item.title,
+          unit: qtyLabel,
+          rate: Number(item.price),
+          qty,
+          subtotal: Number(item.price) * qty
+        });
+      });
+
+      if (document.getElementById('addonCrockery')?.checked) {
+        lineItems.push({
+          id: 'addon-crockery',
+          title: 'VIP Crockery, Warmers & Setup',
+          unit: `${guests} Guests`,
+          rate: 120,
+          qty: guests,
+          subtotal: guests * 120
+        });
+      }
+
+      if (document.getElementById('addonDrinks')?.checked) {
+        lineItems.push({
+          id: 'addon-drinks',
+          title: 'Assorted Cold Drinks & Mineral Water',
+          unit: `${guests} Guests`,
+          rate: 110,
+          qty: guests,
+          subtotal: guests * 110
+        });
+      }
+
+      const grandTotal = lineItems.reduce((s, x) => s + x.subtotal, 0);
+      const perHead = guests > 0 ? Math.round(grandTotal / guests) : 0;
+
+      return { guests, lineItems, grandTotal, perHead };
+    }
+
+    function recalculateCustomDeal() {
+      const { guests, lineItems, grandTotal, perHead } = computeCalculatorBreakdown();
+
+      document.getElementById('calcSummaryGuests').textContent = guests;
+      document.getElementById('calcPerHeadCost').textContent = `Rs. ${perHead.toLocaleString()} / head`;
+      document.getElementById('calcGrandTotal').textContent = `Rs. ${grandTotal.toLocaleString()}`;
+
+      const listEl = document.getElementById('calcBreakdownList');
+      if (!lineItems.length) {
+        listEl.innerHTML = `<p style="color:#71717A;font-size:12px;padding:18px 0;text-align:center;">Kam az kam 1 dish select karein.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = lineItems.map(li => `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #F0F0F4;">
+          <div style="min-width:0;">
+            <p style="font-size:12.5px;font-weight:700;line-height:1.3;">${escapeHtml(li.title)}</p>
+            <p style="font-size:11px;color:#71717A;">Auto Qty: <strong>${escapeHtml(li.unit)}</strong> × Rs. ${li.rate.toLocaleString()}</p>
+          </div>
+          <strong style="font-size:13px;flex-shrink:0;">Rs. ${li.subtotal.toLocaleString()}</strong>
+        </div>
+      `).join('');
+    }
+
+    function transferCustomDealToBill() {
+      const { guests, lineItems, grandTotal } = computeCalculatorBreakdown();
+      if (!lineItems.length) {
+        showToast('Please select at least 1 dish in the calculator first.');
+        return;
+      }
+
+      const guestField = document.getElementById('custGuests');
+      if (guestField && !guestField.value) guestField.value = guests;
+
+      lineItems.forEach(li => {
+        const existing = cart.find(c => c.id === li.id);
+        if (existing) {
+          existing.qty += li.qty;
+          existing.unit = li.unit;
+        } else {
+          cart.push({ id: li.id, title: li.title, price: li.rate, unit: li.unit, qty: li.qty });
+        }
+      });
+
+      updateCartUI();
+      toggleCartDrawer(true);
+      showToast(`Custom Deal (Rs. ${grandTotal.toLocaleString()}) added to your Bill!`);
+    }
+
+    // =========================================================================
+    // 5. CART, ROYAL BILL & WHATSAPP ORDERING
+    // =========================================================================
+    function formatWhatsAppPhone(raw) {
+      let digits = String(raw || '').replace(/[^0-9]/g, '');
+      if (digits.startsWith('03') && digits.length === 11) digits = '92' + digits.slice(1);
+      else if (digits.startsWith('0092')) digits = digits.slice(2);
+      return digits || '923001234567';
+    }
+
+    function syncBillPreviewFields() {
+      const name = document.getElementById('custName')?.value.trim() || 'Guest Customer';
+      const date = document.getElementById('custEventDate')?.value || 'Not Specified';
+      const addr = document.getElementById('custAddress')?.value.trim() || '—';
+
+      document.getElementById('billPreviewCustName').textContent = name;
+      document.getElementById('billPreviewEventDate').textContent = date;
+      document.getElementById('billPreviewAddress').textContent = addr;
+    }
+
+    function addToCart(id, type) {
+      const list = type === 'deal' ? appData.deals : type === 'package' ? appData.packages : appData.menu;
+      const item = list.find(i => i.id === id);
+      if (!item) return;
+
+      const existing = cart.find(c => c.id === id);
+      if (existing) existing.qty += 1;
+      else cart.push({ id: item.id, title: item.title, price: Number(item.price), unit: item.unit, qty: 1 });
+
+      updateCartUI();
+      showToast(`Added "${item.title}" to your Bill`);
+    }
+
+    function changeCartQty(id, delta) {
+      const idx = cart.findIndex(c => c.id === id);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) cart.splice(idx, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      document.getElementById('cartCountBadge').textContent = totalCount;
+      document.getElementById('floatingCartCount').textContent = totalCount;
+      document.getElementById('floatingCartTotal').textContent = `Rs. ${totalAmount.toLocaleString()}`;
+      document.getElementById('cartTotalAmount').textContent = `Rs. ${totalAmount.toLocaleString()}`;
+      document.getElementById('billTotalItemsCount').textContent = `${cart.length} Dishes (${totalCount} Units)`;
+
+      // Re-render card steppers so counts stay synced on cards
+      renderDeals();
+      renderPackages();
+      renderMenu();
+
+      const container = document.getElementById('cartItemsContainer');
+      if (!cart.length) {
+        container.innerHTML = `
+          <div style="text-align:center;padding:24px 0;">
+            <p style="font-size:13px;font-weight:700;color:#52525B;">Abhi bill mein koi item shamil nahi hai.</p>
+            <p style="font-size:11px;color:#A1A1AA;margin-top:4px;">Deals, Packages, ya Menu se dishes add karein.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="invoice-item-row">
+          <div style="min-width:0;padding-right:4px;">
+            <p style="font-weight:700;line-height:1.25;">${escapeHtml(item.title)}</p>
+            <p style="font-size:10px;color:#71717A;">${escapeHtml(item.unit)} @ Rs. ${item.price.toLocaleString()}</p>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:6px;">
+            <button type="button" onclick="changeCartQty('${item.id}', -1)" style="width:26px;height:26px;border-radius:7px;background:#E4E4E7;font-weight:800;">-</button>
+            <strong style="min-width:16px;text-align:center;">${item.qty}</strong>
+            <button type="button" onclick="changeCartQty('${item.id}', 1)" style="width:26px;height:26px;border-radius:7px;background:var(--obsidian);color:#fff;font-weight:800;">+</button>
+          </div>
+          <div style="text-align:right;font-weight:800;">
+            Rs. ${(item.price * item.qty).toLocaleString()}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartDrawerBackdrop');
+      if (open) {
+        syncBillPreviewFields();
+        backdrop.classList.remove('hidden');
+        drawer.classList.add('open');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.remove('open');
+      }
+    }
+
+    function buildFormattedOrderMessage() {
+      const name = document.getElementById('custName').value.trim() || 'Valued Customer';
+      const phone = document.getElementById('custPhone').value.trim() || 'Not provided';
+      const eventDate = document.getElementById('custEventDate').value;
+      const guests = document.getElementById('custGuests').value.trim();
+      const address = document.getElementById('custAddress').value.trim() || 'Not provided';
+      const notes = document.getElementById('custNotes').value.trim();
+      const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+      let lines = [
+        `*ASSALAM-O-ALAIKUM AL HAJI CATERING & PAKWAN CENTER!*`,
+        `*Bill Ref:* #${currentInvoiceNumber}`,
+        `--------------------------------`,
+        `*Customer Details:*`,
+        `• Name: ${name}`,
+        `• Phone: ${phone}`,
+        eventDate ? `• Event Date: ${eventDate}` : null,
+        guests ? `• Guests: ${guests}` : null,
+        `• Address: ${address}`,
+        notes ? `• Notes: ${notes}` : null,
+        `--------------------------------`
+      ].filter(Boolean);
+
+      if (cart.length > 0) {
+        lines.push(`*Order Bill Items:*`);
+        cart.forEach((item, i) => {
+          lines.push(`${i + 1}. ${item.title} (${item.unit}) x ${item.qty} = *Rs. ${(item.price * item.qty).toLocaleString()}*`);
+        });
+        lines.push(`--------------------------------`);
+        lines.push(`*GRAND TOTAL: Rs. ${totalAmount.toLocaleString()}*`);
+      } else {
+        lines.push(`*Inquiry:* Custom Catering / Daig Booking Quote`);
+      }
+
+      return lines.join('\n');
+    }
+
+    function placeOrderOnWhatsApp() {
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const eventDate = document.getElementById('custEventDate').value;
+      const guests = document.getElementById('custGuests').value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+
+      if (!name || !phone || !address) {
+        showToast('Baraye meharbani apna Naam, Mobile Number, aur Address likhein.');
+        return;
+      }
+
+      const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const existingIdx = appData.orders.findIndex(o => o.invoiceNo === currentInvoiceNumber);
+      const orderRecord = {
+        invoiceNo: currentInvoiceNumber,
+        customerName: name,
+        customerPhone: phone,
+        eventDate: eventDate || 'Not Specified',
+        guests: guests || '—',
+        address,
+        notes,
+        items: cart.map(c => ({ title: c.title, unit: c.unit, qty: c.qty, price: c.price })),
+        totalAmount,
+        status: existingIdx !== -1 ? appData.orders[existingIdx].status : 'Pending WhatsApp Confirmation',
+        createdAt: existingIdx !== -1 ? appData.orders[existingIdx].createdAt : new Date().toLocaleString('en-GB')
+      };
+
+      if (existingIdx !== -1) appData.orders[existingIdx] = orderRecord;
+      else appData.orders.unshift(orderRecord);
+      saveAppData();
+
+      const ownerWa = formatWhatsAppPhone(appData.settings.whatsappNumber);
+      const rawMessage = buildFormattedOrderMessage();
+      const waMeUrl = `https://wa.me/${ownerWa}?text=${encodeURIComponent(rawMessage)}`;
+      const waAppUrl = `whatsapp://send?phone=${ownerWa}&text=${encodeURIComponent(rawMessage)}`;
+
+      document.getElementById('waTargetDisplay').textContent = '+' + ownerWa;
+      document.getElementById('waPreviewText').textContent = rawMessage;
+      document.getElementById('waDirectAnchorBtn').href = waMeUrl;
+      document.getElementById('waNativeAppBtn').href = waAppUrl;
+      document.getElementById('whatsappLaunchModal').classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 5B. ORDER TRACKER
+    // =========================================================================
+    function openOrderTrackerModal(prefillQuery = '') {
+      const input = document.getElementById('trackOrderQueryInput');
+      if (prefillQuery) input.value = prefillQuery;
+      else if (!input.value && appData.orders.length > 0) input.value = appData.orders[0].invoiceNo;
+      renderTrackedOrders();
+      document.getElementById('orderTrackerModal').classList.remove('hidden');
+    }
+
+    function updateOrderStatusByOwner(invoiceNo, newStatus) {
+      const ord = appData.orders.find(o => o.invoiceNo === invoiceNo);
+      if (!ord) return;
+      ord.status = newStatus;
+      saveAppData();
+      renderTrackedOrders();
+      showToast(`Order #${invoiceNo} status updated.`);
+    }
+
+    function sendWhatsAppStatusCheck(invoiceNo, phone) {
+      const ownerWa = formatWhatsAppPhone(appData.settings.whatsappNumber);
+      const msg = encodeURIComponent(`Assalam-o-Alaikum Al Haji Catering! Mujhe apne Order *#${invoiceNo}* (${phone || 'Customer'}) ka status maloom karna hai.`);
+      window.open(`https://wa.me/${ownerWa}?text=${msg}`, '_blank', 'noopener,noreferrer');
+    }
+
+    function renderTrackedOrders() {
+      const queryRaw = (document.getElementById('trackOrderQueryInput')?.value || '').trim().toLowerCase();
+      const cleanQuery = queryRaw.replace(/^#/, '').replace(/[^a-z0-9-]/g, '');
+      const listEl = document.getElementById('trackedOrdersList');
+      if (!listEl) return;
+
+      const matches = appData.orders.filter(ord => {
+        if (!cleanQuery) return true;
+        const invClean = String(ord.invoiceNo || '').toLowerCase().replace(/^#/, '');
+        const phoneClean = String(ord.customerPhone || '').replace(/[^0-9]/g, '');
+        const nameMatch = String(ord.customerName || '').toLowerCase().includes(queryRaw);
+        return invClean.includes(cleanQuery) || (cleanQuery.length >= 4 && phoneClean.includes(cleanQuery)) || nameMatch;
+      });
+
+      if (!matches.length) {
+        listEl.innerHTML = `
+          <div style="text-align:center;padding:24px;background:#F8F8FA;border-radius:14px;border:1px dashed #D4D4D8;">
+            <p style="font-size:14px;font-weight:700;">Is ID ya Mobile Number se koi order nahi mila.</p>
+            <p style="font-size:12px;color:#71717A;margin-top:4px;">Apna Order ID (e.g. AH-1234) check karein ya WhatsApp par direct poochein.</p>
+            <button type="button" onclick="sendWhatsAppStatusCheck('${escapeHtml(cleanQuery || 'General')}', '')" class="btn btn-sm btn-emerald" style="margin-top:12px;">
+              Ask Status on WhatsApp ↗
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = matches.map(ord => {
+        const stepIdx = Math.max(0, ORDER_STATUSES.indexOf(ord.status));
+        const progressPercent = Math.round(((stepIdx + 1) / ORDER_STATUSES.length) * 100);
+
+        const ownerControls = isOwnerMode ? `
+          <div style="margin-top:10px;padding:10px;background:#FFFBEB;border-radius:10px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+            <span style="font-size:11px;font-weight:800;">Owner Status Update:</span>
+            <select onchange="updateOrderStatusByOwner('${ord.invoiceNo}', this.value)" style="padding:6px 10px;border-radius:8px;border:1px solid #D4D4D8;font-size:12px;">
+              ${ORDER_STATUSES.map(st => `<option value="${st}" ${ord.status === st ? 'selected' : ''}>${st}</option>`).join('')}
+            </select>
+          </div>
+        ` : '';
+
+        return `
+          <div style="padding:14px;border-radius:14px;border:1px solid #E5E5EA;background:#FAFAFB;display:flex;flex-direction:column;gap:10px;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
+              <div>
+                <span style="font-family:monospace;font-size:14px;font-weight:800;">#${escapeHtml(ord.invoiceNo)}</span>
+                <span style="font-size:10px;font-weight:800;padding:3px 9px;border-radius:999px;background:var(--obsidian);color:var(--gold);margin-left:6px;">${escapeHtml(ord.status)}</span>
+                <p style="font-size:12px;color:#52525B;margin-top:4px;"><strong>${escapeHtml(ord.customerName)}</strong> • ${escapeHtml(ord.customerPhone)} • Event: <strong>${escapeHtml(ord.eventDate)}</strong></p>
+              </div>
+              <div style="text-align:right;">
+                <strong style="font-size:15px;">Rs. ${Number(ord.totalAmount || 0).toLocaleString()}</strong>
+                <span style="display:block;font-size:10px;color:#A1A1AA;">${escapeHtml(ord.createdAt || '')}</span>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:10px;font-weight:700;color:#71717A;margin-bottom:4px;">
+                <span>Order Progress</span>
+                <span>${progressPercent}%</span>
+              </div>
+              <div style="width:100%;height:7px;border-radius:999px;background:#E5E5EA;overflow:hidden;">
+                <div style="height:100%;background:var(--obsidian);width:${progressPercent}%;"></div>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:11px;color:#71717A;">Booked via WhatsApp Bill</span>
+              <button type="button" onclick="sendWhatsAppStatusCheck('${ord.invoiceNo}', '${escapeHtml(ord.customerPhone)}')" class="btn btn-sm btn-emerald">WhatsApp Update ↗</button>
+            </div>
+            ${ownerControls}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function prepareDirectWhatsAppLink(anchorEl) {
+      const ownerWa = formatWhatsAppPhone(appData.settings.whatsappNumber);
+      const msg = encodeURIComponent('Assalam-o-Alaikum Al Haji Catering & Pakwan Center! Mujhe Daig / Event Catering k rates maloom karne hain.');
+      anchorEl.href = `https://wa.me/${ownerWa}?text=${msg}`;
+    }
+
+    function copyOrderBillText() {
+      const text = buildFormattedOrderMessage();
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Order Bill copied! Paste in WhatsApp if needed.');
+      } catch (e) {
+        showToast('Unable to copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function printRoyalBill() {
+      const billHtml = document.getElementById('printableBillArea').innerHTML;
+      const printWin = window.open('', '_blank', 'width=720,height=850');
+      if (!printWin) {
+        showToast('Please allow popups to print the bill.');
+        return;
+      }
+      printWin.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head><title>Al Haji Bill #${currentInvoiceNumber}</title></head>
+        <body style="font-family:sans-serif;padding:24px;max-width:520px;margin:auto;">${billHtml}
+          <script>setTimeout(() => { window.print(); }, 300);<\/script>
+        </body>
+        </html>
+      `);
+      printWin.document.close();
+    }
+
+    // =========================================================================
+    // 6. OWNER EDIT MODE & CMS
+    // =========================================================================
+    function openOwnerLoginModal() {
+      if (isOwnerMode) { openOwnerDashboard('menu'); return; }
+      document.getElementById('ownerPinInput').value = '';
+      document.getElementById('ownerLoginModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('ownerPinInput').focus(), 100);
+    }
+
+    function verifyOwnerPin() {
+      const entered = document.getElementById('ownerPinInput').value.trim();
+      if (entered === appData.settings.pin) {
+        isOwnerMode = true;
+        closeModal('ownerLoginModal');
+        document.getElementById('ownerTopBar').classList.remove('hidden');
+        document.querySelectorAll('.owner-only').forEach(el => el.classList.remove('hidden'));
+        renderDeals(); renderPackages(); renderMenu(); renderGallery();
+        showToast('Owner Edit Mode Unlocked!');
+      } else {
+        showToast('Incorrect PIN.');
+      }
+    }
+
+    let _ownerTapCount = 0;
+    let _ownerTapTimer = null;
+    function handleSecretOwnerTap() {
+      _ownerTapCount += 1;
+      clearTimeout(_ownerTapTimer);
+      if (_ownerTapCount >= 5) {
+        _ownerTapCount = 0;
+        openOwnerLoginModal();
+        return;
+      }
+      _ownerTapTimer = setTimeout(() => { _ownerTapCount = 0; }, 2000);
+    }
+
+    function logoutOwner() {
+      isOwnerMode = false;
+      document.getElementById('ownerTopBar').classList.add('hidden');
+      document.querySelectorAll('.owner-only').forEach(el => el.classList.add('hidden'));
+      renderDeals(); renderPackages(); renderMenu(); renderGallery();
+      showToast('Exited Owner Edit Mode.');
+    }
+
+    function openOwnerDashboard(tab) {
+      if (tab === 'settings') {
+        document.getElementById('setWhatsappInput').value = appData.settings.whatsappNumber;
+        document.getElementById('setDisplayPhoneInput').value = appData.settings.displayPhone;
+        document.getElementById('setPinInput').value = appData.settings.pin;
+        document.getElementById('setAddressInput').value = appData.settings.address;
+        document.getElementById('setTaglineInput').value = appData.settings.tagline;
+        document.getElementById('setFirebaseUrlInput').value = appData.settings.firebaseUrl || '';
+        updateCloudBadge(cleanFirebaseBase(appData.settings.firebaseUrl) ? 'Cloud Connected' : 'Local Only', !!cleanFirebaseBase(appData.settings.firebaseUrl));
+        document.getElementById('ownerSettingsModal').classList.remove('hidden');
+      } else {
+        openItemModal('menu');
+      }
+    }
+
+    function openItemModal(type, id = '') {
+      tempUploadedBase64 = '';
+      document.getElementById('editItemType').value = type;
+      document.getElementById('editItemId').value = id;
+
+      const catGroup = document.getElementById('itemCategoryGroup');
+      const badgeGroup = document.getElementById('itemBadgeGroup');
+      const preview = document.getElementById('itemImagePreview');
+      preview.classList.add('hidden');
+      document.getElementById('itemImageFile').value = '';
+
+      if (type === 'menu') {
+        catGroup.classList.remove('hidden');
+        badgeGroup.classList.add('hidden');
+        document.getElementById('itemModalTitle').textContent = id ? 'Edit Menu Dish' : 'Add New Menu Dish';
+      } else if (type === 'package') {
+        catGroup.classList.add('hidden');
+        badgeGroup.classList.remove('hidden');
+        document.getElementById('itemModalTitle').textContent = id ? 'Edit Catering Package' : 'Add New Catering Package';
+      } else {
+        catGroup.classList.add('hidden');
+        badgeGroup.classList.remove('hidden');
+        document.getElementById('itemModalTitle').textContent = id ? 'Edit Special Deal' : 'Add New Special Deal';
+      }
+
+      if (id) {
+        const list = type === 'deal' ? appData.deals : type === 'package' ? appData.packages : appData.menu;
+        const item = list.find(i => i.id === id);
+        if (item) {
+          document.getElementById('itemTitleInput').value = item.title;
+          document.getElementById('itemPriceInput').value = item.price;
+          document.getElementById('itemUnitInput').value = item.unit;
+          document.getElementById('itemDescInput').value = item.description;
+          if (item.category) document.getElementById('itemCategoryInput').value = normalizeCourseSection(item.category);
+          if (item.badge) document.getElementById('itemBadgeInput').value = item.badge;
+          if (item.image) {
+            tempUploadedBase64 = item.image;
+            preview.src = item.image;
+            preview.classList.remove('hidden');
+          }
+        }
+      } else {
+        document.getElementById('itemTitleInput').value = '';
+        document.getElementById('itemPriceInput').value = '';
+        document.getElementById('itemUnitInput').value = type === 'package' ? 'Per Head (Min 100)' : 'Full Daig (10 Kg)';
+        document.getElementById('itemDescInput').value = '';
+        document.getElementById('itemBadgeInput').value = 'NEW OFFER';
+      }
+
+      document.getElementById('itemEditorModal').classList.remove('hidden');
+    }
+
+    function saveItemForm() {
+      const type = document.getElementById('editItemType').value;
+      const id = document.getElementById('editItemId').value;
+      const title = document.getElementById('itemTitleInput').value.trim();
+      const price = Number(document.getElementById('itemPriceInput').value);
+      const unit = document.getElementById('itemUnitInput').value.trim();
+      const description = document.getElementById('itemDescInput').value.trim();
+      const category = document.getElementById('itemCategoryInput').value;
+      const badge = document.getElementById('itemBadgeInput').value.trim();
+
+      if (!title || !price || !unit || !description) {
+        showToast('Please fill in all required fields.');
+        return;
+      }
+
+      const list = type === 'deal' ? appData.deals : type === 'package' ? appData.packages : appData.menu;
+
+      if (id) {
+        const idx = list.findIndex(i => i.id === id);
+        if (idx !== -1) {
+          list[idx] = { ...list[idx], title, price, unit, description, category, badge, image: tempUploadedBase64 || list[idx].image };
+        }
+      } else {
+        list.unshift({ id: `${type}-${Date.now()}`, title, price, unit, description, category, badge, image: tempUploadedBase64 });
+      }
+
+      saveAppData();
+      closeModal('itemEditorModal');
+      renderDeals(); renderPackages(); renderCategoryTabs(); renderMenu(); renderCalculatorDishes(); recalculateCustomDeal();
+      showToast('Saved successfully!');
+    }
+
+    function deleteItem(type, id) {
+      if (type === 'deal') { appData.deals = appData.deals.filter(i => i.id !== id); renderDeals(); }
+      else if (type === 'package') { appData.packages = appData.packages.filter(i => i.id !== id); renderPackages(); }
+      else {
+        appData.menu = appData.menu.filter(i => i.id !== id);
+        renderCategoryTabs(); renderMenu(); renderCalculatorDishes(); recalculateCustomDeal();
+      }
+      saveAppData();
+      showToast('Item removed.');
+    }
+
+    // =========================================================================
+    // 7. FEEDBACK & MEDIA UPLOADS
+    // =========================================================================
+    function openFeedbackModal(isOwnerUpload) {
+      tempUploadedBase64 = '';
+      document.getElementById('fbNameInput').value = '';
+      document.getElementById('fbCommentInput').value = '';
+      document.getElementById('fbVideoUrlInput').value = '';
+      document.getElementById('fbPhotoFile').value = '';
+      document.getElementById('fbVideoFile').value = '';
+      document.getElementById('fbPhotoPreview').classList.add('hidden');
+      document.getElementById('feedbackModalTitle').textContent = isOwnerUpload ? 'Upload Event Photo / Video' : 'Share Your Experience & Food Photo';
+      document.getElementById('fbMediaType').value = isOwnerUpload ? 'video' : 'photo';
+      toggleFeedbackMediaInputs();
+      document.getElementById('feedbackModal').classList.remove('hidden');
+    }
+
+    function toggleFeedbackMediaInputs() {
+      const type = document.getElementById('fbMediaType').value;
+      document.getElementById('fbPhotoInputGroup').classList.toggle('hidden', type !== 'photo');
+      document.getElementById('fbVideoInputGroup').classList.toggle('hidden', type !== 'video');
+    }
+
+    function saveFeedbackEntry() {
+      const type = document.getElementById('fbMediaType').value;
+      const name = document.getElementById('fbNameInput').value.trim();
+      const rating = Number(document.getElementById('fbRatingInput').value);
+      const comment = document.getElementById('fbCommentInput').value.trim();
+
+      if (!name || !comment) { showToast('Please enter your name and comment.'); return; }
+
+      if (type === 'video') {
+        const videoUrl = document.getElementById('fbVideoUrlInput').value.trim();
+        const videoFile = document.getElementById('fbVideoFile').files[0];
+
+        if (videoFile) {
+          if (videoFile.size > 4.5 * 1024 * 1024) { showToast('Max video file size is 4MB. Paste a YouTube link instead.'); return; }
+          const reader = new FileReader();
+          reader.onload = function(e) {
+            pushGalleryEntry({ id: `gal-${Date.now()}`, type: 'video', name, rating, comment, mediaUrl: e.target.result });
+          };
+          reader.readAsDataURL(videoFile);
+          return;
+        } else if (videoUrl) {
+          pushGalleryEntry({ id: `gal-${Date.now()}`, type: 'video', name, rating, comment, mediaUrl: videoUrl });
+          return;
+        } else {
+          showToast('Please paste a Video URL or select a short video clip.');
+          return;
+        }
+      }
+
+      pushGalleryEntry({
+        id: `gal-${Date.now()}`,
+        type: type === 'photo' && tempUploadedBase64 ? 'photo' : 'review',
+        name, rating, comment, mediaUrl: tempUploadedBase64
+      });
+    }
+
+    function pushGalleryEntry(entry) {
+      appData.gallery.unshift(entry);
+      saveAppData();
+      closeModal('feedbackModal');
+      renderGallery();
+      showToast('Published to Feedback & Media Gallery!');
+    }
+
+    function deleteGalleryItem(id) {
+      appData.gallery = appData.gallery.filter(g => g.id !== id);
+      saveAppData();
+      renderGallery();
+      showToast('Gallery entry removed.');
+    }
+
+    // =========================================================================
+    // 8. IMAGE COMPRESSION, LOGO & SETTINGS
+    // =========================================================================
+    function handleImageUploadPreview(event, previewImgId) {
+      const file = event.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 900, 0.78, (dataUrl) => {
+        tempUploadedBase64 = dataUrl;
+        const img = document.getElementById(previewImgId);
+        img.src = dataUrl;
+        img.classList.remove('hidden');
+      });
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 500, 0.88, (dataUrl) => {
+        appData.settings.customLogo = dataUrl;
+        saveAppData();
+        renderBranding();
+        showToast('Brand Logo updated!');
+      });
+    }
+
+    function resetCustomLogo() {
+      appData.settings.customLogo = '';
+      saveAppData();
+      renderBranding();
+      showToast('Restored default Al Haji gold emblem.');
+    }
+
+    function compressImageFile(file, maxWidth, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          let w = img.width, h = img.height;
+          if (w > maxWidth) { h = Math.round((h * maxWidth) / w); w = maxWidth; }
+          canvas.width = w; canvas.height = h;
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          callback(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveOwnerSettings() {
+      const wa = document.getElementById('setWhatsappInput').value.trim();
+      const displayPhone = document.getElementById('setDisplayPhoneInput').value.trim();
+      const pin = document.getElementById('setPinInput').value.trim();
+      const address = document.getElementById('setAddressInput').value.trim();
+      const tagline = document.getElementById('setTaglineInput').value.trim();
+
+      if (!wa || !pin) { showToast('WhatsApp number and PIN are required.'); return; }
+
+      appData.settings.whatsappNumber = wa;
+      appData.settings.displayPhone = displayPhone || wa;
+      appData.settings.pin = pin;
+      appData.settings.address = address;
+      appData.settings.tagline = tagline;
+      appData.settings.firebaseUrl = cleanFirebaseBase(document.getElementById('setFirebaseUrlInput').value);
+
+      saveAppData();
+      renderBranding();
+      closeModal('ownerSettingsModal');
+      showToast('Business & WhatsApp settings updated!');
+    }
+
+    function exportSiteData() {
+      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'al-haji-catering-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function resetAllDefaults() {
+      localStorage.removeItem(STORAGE_KEY);
+      appData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      saveAppData();
+      renderBranding(); renderDeals(); renderPackages(); renderCategoryTabs(); renderMenu();
+      renderCalculatorDishes(); recalculateCustomDeal(); renderGallery();
+      closeModal('ownerSettingsModal');
+      showToast('All menus, packages & settings reset to defaults.');
+    }
+
+    // =========================================================================
+    // 9. UI HELPERS & INIT
+    // =========================================================================
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastMessage').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { box.classList.add('hidden'); }, 3000);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function initAlHajiApp() {
+      const steps = [
+        renderBranding,
+        renderDeals,
+        renderPackages,
+        renderCategoryTabs,
+        renderMenu,
+        renderCalculatorDishes,
+        recalculateCustomDeal,
+        renderGallery,
+        updateCartUI,
+        loadFromCloud
+      ];
+      steps.forEach(fn => {
+        try { fn(); } catch (e) { console.warn('Init step error:', e); }
+      });
+      if (window.location.hash === '#owner') {
+        openOwnerLoginModal();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initAlHajiApp);
+    } else {
+      initAlHajiApp();
+    }
+  </script>
+</body>
+</html>
